@@ -101,6 +101,19 @@
     #releases {
       padding-top: 2.2rem;
     }
+    /* Desktop only (900px+). Mobile/tablet below this stay exactly as live. */
+    @media (min-width: 900px) {
+      #new-releases .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .lang-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .lang-panel[open] {
+        grid-column: 1 / -1;
+      }
+    }
   </style>
 </head>
 
