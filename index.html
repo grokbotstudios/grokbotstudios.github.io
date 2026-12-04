@@ -180,9 +180,38 @@
       height: 100%;
       border: 0;
     }
-    .player-playlist,
+    .player-playlist {
+      aspect-ratio: 16 / 9;
+    }
     .player-featured {
       aspect-ratio: 9 / 16;
+    }
+    .lang-playlist {
+      margin: 0.9rem 0 0;
+    }
+    .lang-playlist .playlist-caption,
+    .lang-playlist-row .playlist-caption {
+      margin: 0.45rem 0 0;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #f3ead8;
+    }
+    .lang-playlist-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem 0.75rem;
+      margin: 0.9rem 0 0;
+    }
+    @media (min-width: 700px) {
+      .lang-playlist-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (min-width: 900px) {
+      .lang-playlist-row {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
     }
     .card .player { width: 100%; }
     /* Override the old thumb rule that disabled clicks */
@@ -351,20 +380,24 @@
       padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
       box-sizing: border-box;
     }
-    .video-overlay-frame {
+    .video-overlay-frame,
+    .video-overlay-frame.is-portrait {
+      /* Shorts: portrait 9:16, max-height ~90vh/90dvh, width derived, centered */
       aspect-ratio: 9 / 16;
-      width: auto;
+      max-height: 90vh;
+      max-height: 90dvh;
+      max-width: 96vw;
+      width: min(96vw, calc(90vh * 9 / 16), calc(90dvh * 9 / 16));
       height: auto;
-      max-width: 100%;
-      max-height: 100%;
-      /* Fit the viewport, keep 9:16 (all site videos are vertical). */
-      width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 9 / 16));
-      height: min(100%, calc(100vw * 16 / 9));
     }
+    .video-overlay-frame.is-wide,
     .video-overlay-frame.is-landscape {
+      /* Long-form only: 16:9, max-width ~min(96vw, 90vh*16/9) */
       aspect-ratio: 16 / 9;
-      width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 16 / 9));
-      height: min(100%, calc(100vw * 9 / 16));
+      max-height: 90vh;
+      max-height: 90dvh;
+      width: min(96vw, calc(90vh * 16 / 9), calc(90dvh * 16 / 9));
+      height: auto;
     }
     .video-overlay-frame iframe {
       display: block;
@@ -450,8 +483,8 @@
 </article>
 </li>
 <li class="song-item" data-lang="italian">
-<article class="card" data-lang="italian" id="il-custode">
-<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs">
+<article class="card" data-lang="italian" id="il-custode" data-shape="wide">
+<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs" data-shape="wide">
 <button aria-label="Play Il Custode" class="player-poster" type="button">
 <img alt="Still from Il Custode" height="1200" src="assets/thumbs/il-custode.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -469,8 +502,8 @@
 </article>
 </li>
 <li class="song-item" data-lang="arabic">
-<article class="card" data-lang="arabic" id="yalla-noros">
-<div class="player" data-title="Play Yalla Nor'os" data-youtube="CFBdfYYTLQw">
+<article class="card" data-lang="arabic" id="yalla-noros" data-shape="wide">
+<div class="player" data-title="Play Yalla Nor'os" data-youtube="CFBdfYYTLQw" data-shape="wide">
 <button aria-label="Play Yalla Nor'os" class="player-poster" type="button">
 <img alt="Still from Yalla Nor'os" height="1200" src="assets/thumbs/yalla-noros.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -507,8 +540,8 @@
 </article>
 </li>
 <li class="song-item" data-lang="arabic">
-<article class="card" data-lang="arabic" id="ya-wlad">
-<div class="player" data-title="Play Ya Wlad" data-youtube="qjR12sz27_Y">
+<article class="card" data-lang="arabic" id="ya-wlad" data-shape="wide">
+<div class="player" data-title="Play Ya Wlad" data-youtube="qjR12sz27_Y" data-shape="wide">
 <button aria-label="Play Ya Wlad" class="player-poster" type="button">
 <img alt="Still from Ya Wlad" height="1200" src="assets/thumbs/ya-wlad.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -588,6 +621,18 @@
 </span>
 </summary>
 <div class="lang-songs">
+<div class="lang-playlist" data-lang="english">
+<div class="player player-playlist" data-playlist="PLCz9Rotma7E8" data-shape="wide" data-title="Play English playlist">
+<button aria-label="Play English playlist" class="player-poster" type="button">
+<img alt="Still from Unweave" height="1200" src="assets/thumbs/unweave.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">English playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLCz9Rotma7E8" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
 <ul class="grid">
 <li class="song-item" data-lang="english">
 <article class="card" data-lang="english" id="unweave">
@@ -835,6 +880,18 @@
 </span>
 </summary>
 <div class="lang-songs">
+<div class="lang-playlist" data-lang="spanish">
+<div class="player player-playlist" data-playlist="PLSqk2bygEWfM" data-shape="wide" data-title="Play Spanish playlist">
+<button aria-label="Play Spanish playlist" class="player-poster" type="button">
+<img alt="Still from El Afinador" height="1200" src="assets/thumbs/el-afinador.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Spanish playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLSqk2bygEWfM" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
 <ul class="grid">
 <li class="song-item" data-lang="spanish">
 <article class="card" data-lang="spanish" id="el-afinador">
@@ -894,8 +951,8 @@
 </article>
 </li>
 <li class="song-item" data-lang="spanish">
-<article class="card" data-lang="spanish" id="anden-nueve">
-<div class="player" data-title="Play Andén Nueve" data-youtube="RK3fluyTAJM">
+<article class="card" data-lang="spanish" id="anden-nueve" data-shape="wide">
+<div class="player" data-title="Play Andén Nueve" data-youtube="RK3fluyTAJM" data-shape="wide">
 <button aria-label="Play Andén Nueve" class="player-poster" type="button">
 <img alt="Still from Andén Nueve" height="1200" src="assets/thumbs/anden-nove.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1006,6 +1063,18 @@
 </span>
 </summary>
 <div class="lang-songs">
+<div class="lang-playlist" data-lang="punjabi">
+<div class="player player-playlist" data-playlist="PLQwPjo5utKfw" data-shape="wide" data-title="Play Punjabi playlist">
+<button aria-label="Play Punjabi playlist" class="player-poster" type="button">
+<img alt="Still from Barfan 'Ch Bhangra" height="1200" src="assets/thumbs/barfan-ch-bhangra.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Punjabi playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLQwPjo5utKfw" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
 <ul class="grid">
 <li class="song-item" data-lang="punjabi">
 <article class="card" data-lang="punjabi" id="barfan-ch-bhangra-in-hindi-punjabi">
@@ -1139,6 +1208,18 @@
 </span>
 </summary>
 <div class="lang-songs">
+<div class="lang-playlist" data-lang="arabic">
+<div class="player player-playlist" data-playlist="PLVpW7zLN39es" data-shape="wide" data-title="Play Arabic playlist">
+<button aria-label="Play Arabic playlist" class="player-poster" type="button">
+<img alt="Still from Wala No'ta" height="1200" src="assets/thumbs/wala-nota.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Arabic playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLVpW7zLN39es" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
 <ul class="grid">
 <li class="song-item" data-lang="arabic">
 <article class="card" data-lang="arabic" id="wala-nota-in-arabic">
@@ -1161,8 +1242,8 @@
 </li>
 
 <li class="song-item" data-lang="arabic">
-<article class="card" data-lang="arabic" id="yalla-noros-in-arabic">
-<div class="player" data-title="Play Yalla Nor'os" data-youtube="CFBdfYYTLQw">
+<article class="card" data-lang="arabic" id="yalla-noros-in-arabic" data-shape="wide">
+<div class="player" data-title="Play Yalla Nor'os" data-youtube="CFBdfYYTLQw" data-shape="wide">
 <button aria-label="Play Yalla Nor'os" class="player-poster" type="button">
 <img alt="Still from Yalla Nor'os" height="1200" src="assets/thumbs/yalla-noros.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1180,8 +1261,8 @@
 </article>
 </li>
 <li class="song-item" data-lang="arabic">
-<article class="card" data-lang="arabic" id="ya-wlad-in-arabic">
-<div class="player" data-title="Play Ya Wlad" data-youtube="qjR12sz27_Y">
+<article class="card" data-lang="arabic" id="ya-wlad-in-arabic" data-shape="wide">
+<div class="player" data-title="Play Ya Wlad" data-youtube="qjR12sz27_Y" data-shape="wide">
 <button aria-label="Play Ya Wlad" class="player-poster" type="button">
 <img alt="Still from Ya Wlad" height="1200" src="assets/thumbs/ya-wlad.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1216,6 +1297,18 @@
 </span>
 </summary>
 <div class="lang-songs">
+<div class="lang-playlist" data-lang="portuguese">
+<div class="player player-playlist" data-playlist="PLC7GhhmtI2wk" data-shape="wide" data-title="Play Portuguese playlist">
+<button aria-label="Play Portuguese playlist" class="player-poster" type="button">
+<img alt="Still from A Maré" height="1200" src="assets/thumbs/a-mare.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Portuguese playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLC7GhhmtI2wk" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
 <ul class="grid">
 <li class="song-item" data-lang="portuguese">
 <article class="card" data-lang="portuguese" id="a-mare">
@@ -1368,6 +1461,18 @@
 </span>
 </summary>
 <div class="lang-songs">
+<div class="lang-playlist" data-lang="japanese">
+<div class="player player-playlist" data-playlist="PLN6VRSdzpxS8" data-shape="wide" data-title="Play Japanese playlist">
+<button aria-label="Play Japanese playlist" class="player-poster" type="button">
+<img alt="Still from Kintsugi" height="1200" src="assets/thumbs/kintsugi.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Japanese playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLN6VRSdzpxS8" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
 <ul class="grid">
 <li class="song-item" data-lang="japanese">
 <article class="card" data-lang="japanese" id="kintsugi">
@@ -1463,10 +1568,84 @@
 </span>
 </summary>
 <div class="lang-songs">
+<div class="lang-playlist-row">
+<div class="lang-playlist" data-lang="french">
+<div class="player player-playlist" data-playlist="PLU06cyIboQsg" data-shape="wide" data-title="Play French playlist">
+<button aria-label="Play French playlist" class="player-poster" type="button">
+<img alt="Still from Le bouton" height="1200" src="assets/thumbs/le-bouton.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">French playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLU06cyIboQsg" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
+<div class="lang-playlist" data-lang="italian">
+<div class="player player-playlist" data-playlist="PLQnEPgMENgec" data-shape="wide" data-title="Play Italian playlist">
+<button aria-label="Play Italian playlist" class="player-poster" type="button">
+<img alt="Still from Il Custode" height="1200" src="assets/thumbs/il-custode.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Italian playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLQnEPgMENgec" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
+<div class="lang-playlist" data-lang="swedish">
+<div class="player player-playlist" data-playlist="PLc-487_Npcig" data-shape="wide" data-title="Play Swedish playlist">
+<button aria-label="Play Swedish playlist" class="player-poster" type="button">
+<img alt="Still from Molnlammet" height="1200" src="assets/thumbs/molnlammet.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Swedish playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLc-487_Npcig" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
+<div class="lang-playlist" data-lang="icelandic">
+<div class="player player-playlist" data-playlist="PLRUugo0Tof3w" data-shape="wide" data-title="Play Icelandic playlist">
+<button aria-label="Play Icelandic playlist" class="player-poster" type="button">
+<img alt="Still from Ljós" height="1200" src="assets/thumbs/ljos.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Icelandic playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLRUugo0Tof3w" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
+<div class="lang-playlist" data-lang="turkish">
+<div class="player player-playlist" data-playlist="PLaRtsgHEASRQ" data-shape="wide" data-title="Play Turkish playlist">
+<button aria-label="Play Turkish playlist" class="player-poster" type="button">
+<img alt="Still from Son Işık" height="1200" src="assets/thumbs/son-isik.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Turkish playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLaRtsgHEASRQ" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
+<div class="lang-playlist" data-lang="korean">
+<div class="player player-playlist" data-playlist="PLeqrc92s1VdY" data-shape="wide" data-title="Play Korean playlist">
+<button aria-label="Play Korean playlist" class="player-poster" type="button">
+<img alt="Still from Dumchit Dumchit" height="1200" src="assets/thumbs/dumchit-dumchit.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<p class="playlist-caption">Korean playlist</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/playlist?list=PLeqrc92s1VdY" rel="noopener noreferrer" target="_blank">Watch playlist on YouTube</a>
+</div>
+</div>
+</div>
 <ul class="grid">
 <li class="song-item" data-lang="italian">
-<article class="card" data-lang="italian" id="il-custode-in-more">
-<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs">
+<article class="card" data-lang="italian" id="il-custode-in-more" data-shape="wide">
+<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs" data-shape="wide">
 <button aria-label="Play Il Custode" class="player-poster" type="button">
 <img alt="Still from Il Custode" height="1200" src="assets/thumbs/il-custode.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1832,11 +2011,22 @@
         }
       }
 
+      var WIDE_IDS = {
+        "4l0yEHTFSGs": 1,
+        "CFBdfYYTLQw": 1,
+        "qjR12sz27_Y": 1,
+        "RK3fluyTAJM": 1
+      };
+
       function openOverlay(player) {
         if (!player) return;
         var id = player.getAttribute("data-youtube");
-        if (!id) return;
+        var playlist = player.getAttribute("data-playlist");
+        if (!id && !playlist) return;
         var title = player.getAttribute("data-title") || "YouTube video";
+        var shape = player.getAttribute("data-shape");
+        if (!shape && id && WIDE_IDS[id]) shape = "wide";
+        if (!shape && playlist) shape = "wide";
         if (overlayOpen) closeOverlay(true);
         overlay = document.createElement("div");
         overlay.className = "video-overlay";
@@ -1856,11 +2046,16 @@
         });
 
         var frame = document.createElement("div");
-        /* All songs on this site are vertical 9:16 videos. */
-        frame.className = "video-overlay-frame";
+        frame.className = "video-overlay-frame " + (shape === "wide" ? "is-wide" : "is-portrait");
 
         var ifr = document.createElement("iframe");
-        ifr.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=0&fs=1&rel=0";
+        var src;
+        if (playlist) {
+          src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(playlist) + "&autoplay=1&playsinline=1&fs=1&rel=0";
+        } else {
+          src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&fs=1&rel=0";
+        }
+        ifr.src = src;
         ifr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
         ifr.setAttribute("allowfullscreen", "");
         ifr.setAttribute("title", title);
