@@ -1,42 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4G1P1G7NDG"></script>
-  <script>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-4G1P1G7NDG"></script>
+<script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-4G1P1G7NDG');
   </script>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GrokBot Studios — AI-made music videos from around the world</title>
-  <meta name="description" content="A small studio by SM. Original songs and AI-directed music videos in English, Punjabi, Yoruba, Japanese, Spanish, Turkish, and more. New work on X, YouTube, Instagram and TikTok.">
-  <meta name="theme-color" content="#0b0a0c">
-  <link rel="canonical" href="https://grokbotstudios.com/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="GrokBot Studios">
-  <meta property="og:url" content="https://grokbotstudios.com/">
-  <meta property="og:title" content="GrokBot Studios — AI-made music videos from around the world">
-  <meta property="og:description" content="Original songs and AI-directed music videos from a small studio by SM. English, Punjabi, Yoruba, Japanese, Spanish, Turkish, and more.">
-  <meta property="og:image" content="https://grokbotstudios.com/assets/og-image.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="GrokBot Studios — a still from Kitsune no Koi">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GrokBot Studios — AI-made music videos from around the world">
-  <meta name="twitter:description" content="Original songs and AI-directed music videos from a small studio by SM.">
-  <meta name="twitter:image" content="https://grokbotstudios.com/assets/og-image.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
-
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>GrokBot Studios — AI-made music videos from around the world</title>
+<meta content="A small studio by SM. Original songs and AI-directed music videos in English, Punjabi, Yoruba, Japanese, Spanish, Turkish, and more. New work on X, YouTube, Instagram and TikTok." name="description"/>
+<meta content="#0b0a0c" name="theme-color"/>
+<link href="https://grokbotstudios.com/" rel="canonical"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/favicon.ico" rel="icon" sizes="any"/>
+<link href="assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="GrokBot Studios" property="og:site_name"/>
+<meta content="https://grokbotstudios.com/" property="og:url"/>
+<meta content="GrokBot Studios — AI-made music videos from around the world" property="og:title"/>
+<meta content="Original songs and AI-directed music videos from a small studio by SM. English, Punjabi, Yoruba, Japanese, Spanish, Turkish, and more." property="og:description"/>
+<meta content="https://grokbotstudios.com/assets/og-image.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="GrokBot Studios — a still from Il Custode" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="GrokBot Studios — AI-made music videos from around the world" name="twitter:title"/>
+<meta content="Original songs and AI-directed music videos from a small studio by SM." name="twitter:description"/>
+<meta content="https://grokbotstudios.com/assets/og-image.jpg" name="twitter:image"/><meta content="GrokBot Studios — a still from Il Custode" name="twitter:image:alt"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="assets/style.css" rel="stylesheet"/>
+<style>
     /* Homepage layout Dec 2, 2026: no hero; compact album. Song cards are unchanged. */
     .visually-hidden {
       position: absolute;
@@ -114,1019 +113,1477 @@
         grid-column: 1 / -1;
       }
     }
-  </style>
+  
+
+    /* 2026-12-03: click-to-play players, language tags/filter, featured, embeds */
+    .player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 0.7rem;
+      overflow: hidden;
+      background: #161318;
+      box-shadow: var(--shadow);
+    }
+    .player-poster {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .player-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .play-overlay {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 3.4rem;
+      height: 3.4rem;
+      margin: -1.7rem 0 0 -1.7rem;
+      border-radius: 999px;
+      background: rgba(9, 8, 11, 0.55);
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+    .play-overlay::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-style: solid;
+      border-width: 0.55rem 0 0.55rem 0.95rem;
+      border-color: transparent transparent transparent var(--gold);
+      transform: translate(-35%, -50%);
+    }
+    .player-poster:hover .play-overlay,
+    .player-poster:focus-visible .play-overlay {
+      background: rgba(201, 163, 90, 0.2);
+    }
+    .player-poster:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+    }
+    .player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .player-playlist,
+    .player-featured {
+      aspect-ratio: 9 / 16;
+    }
+    .card .player { width: 100%; }
+    /* Override the old thumb rule that disabled clicks */
+    .card .player,
+    .card .player-poster,
+    .card .player-poster img { pointer-events: auto; cursor: pointer; }
+    .card-caption {
+      text-align: center;
+      padding: 0.55rem 0.15rem 0;
+    }
+    .card-caption h3 {
+      font-size: clamp(1rem, 3.4vw, 1.2rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .card-caption .card-date {
+      margin: 0.2rem 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .song-lang {
+      margin: 0.2rem 0 0;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d8c7a0;
+      font-weight: 500;
+    }
+    .watch-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem 0.85rem;
+      padding: 0.4rem 0 0.15rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+    .watch-links a {
+      color: var(--gold-soft);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .watch-links a:hover { color: #fff; text-decoration: underline; }
+
+    .featured {
+      margin: 0 0 2.2rem;
+    }
+    .featured-inner {
+      max-width: 22rem;
+      margin: 0 auto;
+    }
+    .featured .player { width: 100%; }
+    .featured-copy { text-align: center; margin-top: 0.7rem; }
+    .featured-copy h2 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin-bottom: 0.15rem;
+    }
+
+    .lang-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0 0 1.6rem;
+    }
+    .lang-filter a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--gold-soft);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .lang-filter a:hover,
+    .lang-filter a:focus-visible,
+    .lang-filter a.is-active {
+      border-color: var(--gold);
+      color: #160f08;
+      background: var(--gold);
+    }
+
+    /* Filter: hide non-matching song cards (the wrapping li) and empty panels */
+    body.is-filtering #featured.is-filtered-out,
+    body.is-filtering li.song-item.is-filtered-out,
+    body.is-filtering .lang-panel.is-filtered-out {
+      display: none;
+    }
+
+    .card.is-highlighted,
+    .featured.is-highlighted {
+      outline: 2px solid var(--gold);
+      outline-offset: 6px;
+      border-radius: 0.85rem;
+    }
+
+    .album-embeds {
+      margin-top: 0.85rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .spotify-embed {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      min-height: 80px;
+    }
+    .spotify-load {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 80px;
+      padding: 0.7rem 1rem;
+      border: 0;
+      background: transparent;
+      color: var(--gold-soft);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .spotify-load:hover { color: #fff; }
+    .spotify-embed iframe {
+      display: block;
+      width: 100%;
+      height: 152px;
+      border: 0;
+    }
+    .album-tweet {
+      max-width: 100%;
+    }
+    .x-timeline-wrap {
+      margin-top: 1.6rem;
+      max-width: 38rem;
+    }
+    .x-timeline-wrap .twitter-timeline {
+      color: var(--gold-soft);
+    }
+
+    @media (min-width: 700px) {
+      .featured-inner { max-width: 24rem; }
+    }
+</style>
 </head>
-
 <body>
-  <a class="skip" href="#releases">Skip to releases</a>
-
-  <div class="welcome-banner">
-    <p>Welcome to grokbotstudios. You can see our full content on <a href="https://x.com/grokbotstudios" target="_blank" rel="noopener noreferrer">X</a> and <a href="https://www.youtube.com/@grokbotstudios" target="_blank" rel="noopener noreferrer">YouTube</a>. If you like it, please follow, share, and help our channel grow.</p>
-  </div>
-
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="GrokBot Studios home">
-      <span class="mark" aria-hidden="true">G</span>
-      <span class="wordmark-text">GrokBot Studios</span>
-    </a>
-    <nav aria-label="Primary">
-      <a href="#releases">Releases</a>
-      <a href="#about">About</a>
-      <a href="documentaries.html">Documentaries</a>
-      <a class="nav-ext" href="https://x.com/grokbotstudios" target="_blank" rel="noopener noreferrer">X</a>
-      <a class="nav-ext" href="https://www.youtube.com/@grokbotstudios" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a class="nav-ext" href="https://www.instagram.com/grokbotstudios/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a class="nav-ext" href="https://www.tiktok.com/@grokbotstudios" target="_blank" rel="noopener noreferrer">TikTok</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <h1 class="visually-hidden">GrokBot Studios</h1>
-
-    <section class="section" id="releases" aria-labelledby="releases-title">
-      <div id="new-releases" class="release-group">
-        <h2 class="group-title" id="releases-title">New releases</h2>
-      <ul class="grid">
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/il-custode.jpg" alt="Still from Il Custode" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Il Custode</h3>
-                <p>Dec 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/watch?v=4l0yEHTFSGs" target="_blank" rel="noopener noreferrer" aria-label="Watch Il Custode on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2128264789793341464" target="_blank" rel="noopener noreferrer" aria-label="Watch Il Custode on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/yalla-noros.jpg" alt="Still from Yalla Nor'os" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Yalla Nor'os</h3>
-                <p>Dec 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/watch?v=CFBdfYYTLQw" target="_blank" rel="noopener noreferrer" aria-label="Watch Yalla Nor'os on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2127906721834377426" target="_blank" rel="noopener noreferrer" aria-label="Watch Yalla Nor'os on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/barfan-ch-bhangra.jpg" alt="Still from Barfan 'Ch Bhangra" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Barfan 'Ch Bhangra</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/494nEEbcW1s" target="_blank" rel="noopener noreferrer" aria-label="Watch Barfan 'Ch Bhangra on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2127540584760172632" target="_blank" rel="noopener noreferrer" aria-label="Watch Barfan 'Ch Bhangra on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/ya-wlad.jpg" alt="Still from Ya Wlad" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Ya Wlad</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/watch?v=qjR12sz27_Y" target="_blank" rel="noopener noreferrer" aria-label="Watch Ya Wlad on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2126322577299644740" target="_blank" rel="noopener noreferrer" aria-label="Watch Ya Wlad on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/dumchit-dumchit.jpg" alt="Still from Dumchit Dumchit" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Dumchit Dumchit</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/HBqBghNoClA" target="_blank" rel="noopener noreferrer" aria-label="Watch Dumchit Dumchit on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2126001276018127106" target="_blank" rel="noopener noreferrer" aria-label="Watch Dumchit Dumchit on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/cartas-sem-remetente.jpg" alt="Still from Cartas Sem Remetente" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Cartas Sem Remetente</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/tGlEGWrf9Pw" target="_blank" rel="noopener noreferrer" aria-label="Watch Cartas Sem Remetente on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2124498013347336295" target="_blank" rel="noopener noreferrer" aria-label="Watch Cartas Sem Remetente on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-      </ul>
-      </div>
-
-      <article class="album album-compact" id="album-npwp">
-        <div class="album-art">
-          <img src="assets/thumbs/no-pleasure-without-pain.jpg" alt="Cover of the album No Pleasure Without Pain" width="640" height="640">
-        </div>
-        <div class="album-copy">
-          <p class="eyebrow">Album · 7 songs</p>
-          <h3>No Pleasure Without Pain</h3>
-          <p>Out now. A seven-song album from SM Productions, announced on X on November 13, 2026.</p>
-          <div class="cta">
-            <a class="btn btn-gold" href="https://x.com/grokbotstudios/status/2121367140552884653" target="_blank" rel="noopener noreferrer">Announcement on X</a>
-            <a class="btn btn-ghost" href="https://open.spotify.com/album/01Ew2FERR7w04EOyijmoiS" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
-          </div>
-        </div>
-      </article>
-      <h2 class="group-title" id="browse-languages">Browse by language</h2>
-      <div class="lang-chips" role="navigation" aria-label="Jump to a release group">
-        <a href="#new-releases">New releases</a>
-        <a href="#lang-english">English</a>
-        <a href="#lang-spanish">Spanish</a>
-        <a href="#lang-hindi-punjabi">Hindi / Punjabi</a>
-        <a href="#lang-arabic">Arabic</a>
-        <a href="#lang-portuguese">Portuguese</a>
-        <a href="#lang-japanese">Japanese</a>
-        <a href="#lang-more">More languages</a>
-      </div>
-
-      <div class="lang-list">
-      <details class="lang-panel" id="lang-english">
-        <summary class="lang-card" aria-label="English, 12 songs. Play / See songs">
-          <span class="lang-card-thumb">
-            <img src="assets/thumbs/unweave.jpg" alt="" width="675" height="1200">
-          </span>
-          <span class="lang-card-copy">
-            <h3 class="lang-card-name">English</h3>
-            <span class="lang-card-count">12 songs</span>
-          </span>
-          <span class="lang-card-cta">
-            <span class="cta-closed">Play / See songs</span>
-            <span class="cta-open">Close</span>
-          </span>
-        </summary>
-        <div class="lang-songs">
-      <ul class="grid">
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/unweave.jpg" alt="Still from Unweave" width="720" height="1280">
-              <div class="card-meta">
-                <h3>Unweave</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/F3ZzLA-BXz0" target="_blank" rel="noopener noreferrer" aria-label="Watch Unweave on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2120853967433302372" target="_blank" rel="noopener noreferrer" aria-label="Watch Unweave on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/smoke-signals.jpg" alt="Still from Smoke Signals" width="720" height="1280">
-              <div class="card-meta">
-                <h3>Smoke Signals</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/3Ox2Zcu5wok" target="_blank" rel="noopener noreferrer" aria-label="Watch Smoke Signals on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2120493066649792642" target="_blank" rel="noopener noreferrer" aria-label="Watch Smoke Signals on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/last-message.jpg" alt="Still from Last Message" width="720" height="1280">
-              <div class="card-meta">
-                <h3>Last Message</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/fLBSQ_Wpn9g" target="_blank" rel="noopener noreferrer" aria-label="Watch Last Message on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2120125880840167508" target="_blank" rel="noopener noreferrer" aria-label="Watch Last Message on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/skin-deep.jpg" alt="Still from Skin Deep" width="720" height="1280">
-              <div class="card-meta">
-                <h3>Skin Deep</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/Q0RYOGFeet8" target="_blank" rel="noopener noreferrer" aria-label="Watch Skin Deep on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2119837469575200810" target="_blank" rel="noopener noreferrer" aria-label="Watch Skin Deep on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/drowning-in-you.jpg" alt="Still from Drowning In You" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Drowning In You</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/X7hkiXq2kp4" target="_blank" rel="noopener noreferrer" aria-label="Watch Drowning In You on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2116127408269271403" target="_blank" rel="noopener noreferrer" aria-label="Watch Drowning In You on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/this-time-itll-work.jpg" alt="Still from This Time It'll Work" width="675" height="1200">
-              <div class="card-meta">
-                <h3>This Time It'll Work</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/4XZLvwu1VUw" target="_blank" rel="noopener noreferrer" aria-label="Watch This Time It'll Work on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2115038001994645975" target="_blank" rel="noopener noreferrer" aria-label="Watch This Time It'll Work on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/no-reflection.jpg" alt="Still from No Reflection" width="675" height="1200">
-              <div class="card-meta">
-                <h3>No Reflection</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/QL1mmdj8RC8" target="_blank" rel="noopener noreferrer" aria-label="Watch No Reflection on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2113587516184105075" target="_blank" rel="noopener noreferrer" aria-label="Watch No Reflection on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/same-show-different-channel.jpg" alt="Still from Same Show Different Channel" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Same Show Different Channel</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/UIb5pJbwQas" target="_blank" rel="noopener noreferrer" aria-label="Watch Same Show Different Channel on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2113300446282670286" target="_blank" rel="noopener noreferrer" aria-label="Watch Same Show Different Channel on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/row-me-slow.jpg" alt="Still from Row Me Slow" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Row Me Slow</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/05FcH7LzyRM" target="_blank" rel="noopener noreferrer" aria-label="Watch Row Me Slow on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2112321109404344496" target="_blank" rel="noopener noreferrer" aria-label="Watch Row Me Slow on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/hands-of-light.jpg" alt="Still from Hands of Light" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Hands of Light</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/0DsfZBJ-xv0" target="_blank" rel="noopener noreferrer" aria-label="Watch Hands of Light on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2112192318619230650" target="_blank" rel="noopener noreferrer" aria-label="Watch Hands of Light on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/breaking-news-again.jpg" alt="Still from Breaking News Again" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Breaking News Again</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/UrTPwSdmxqQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Breaking News Again on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2111807481290629462" target="_blank" rel="noopener noreferrer" aria-label="Watch Breaking News Again on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/the-long-white-table.jpg" alt="Still from The Long White Table" width="675" height="1200">
-              <div class="card-meta">
-                <h3>The Long White Table</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/tw0dTkz-i7I" target="_blank" rel="noopener noreferrer" aria-label="Watch The Long White Table on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2111085200805335067" target="_blank" rel="noopener noreferrer" aria-label="Watch The Long White Table on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-      </ul>
-        </div>
-      </details>
-      <details class="lang-panel" id="lang-spanish">
-        <summary class="lang-card" aria-label="Spanish, 8 songs. Play / See songs">
-          <span class="lang-card-thumb">
-            <img src="assets/thumbs/el-afinador.jpg" alt="" width="675" height="1200">
-          </span>
-          <span class="lang-card-copy">
-            <h3 class="lang-card-name">Spanish</h3>
-            <span class="lang-card-count">8 songs</span>
-          </span>
-          <span class="lang-card-cta">
-            <span class="cta-closed">Play / See songs</span>
-            <span class="cta-open">Close</span>
-          </span>
-        </summary>
-        <div class="lang-songs">
-      <ul class="grid">
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/el-afinador.jpg" alt="Still from El Afinador" width="675" height="1200">
-              <div class="card-meta">
-                <h3>El Afinador</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/Yl4dQ2JGlqo" target="_blank" rel="noopener noreferrer" aria-label="Watch El Afinador on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2124841552342040664" target="_blank" rel="noopener noreferrer" aria-label="Watch El Afinador on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/cinta-de-medianoche.jpg" alt="Still from Cinta de Medianoche" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Cinta de Medianoche</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/z4rzyVXAoBU" target="_blank" rel="noopener noreferrer" aria-label="Watch Cinta de Medianoche on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2124116699465060461" target="_blank" rel="noopener noreferrer" aria-label="Watch Cinta de Medianoche on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/telon.jpg" alt="Still from Telón" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Telón</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/2YSPj6CaH18" target="_blank" rel="noopener noreferrer" aria-label="Watch Telón on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2123391100488409124" target="_blank" rel="noopener noreferrer" aria-label="Watch Telón on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/anden-nove.jpg" alt="Still from Andén Nueve" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Andén Nueve</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/watch?v=RK3fluyTAJM" target="_blank" rel="noopener noreferrer" aria-label="Watch Andén Nueve on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2122667028037173712" target="_blank" rel="noopener noreferrer" aria-label="Watch Andén Nueve on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/humo-y-ron.jpg" alt="Still from Humo y Ron" width="720" height="1280">
-              <div class="card-meta">
-                <h3>Humo y Ron</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/3BoWdR-uDrY" target="_blank" rel="noopener noreferrer" aria-label="Watch Humo y Ron on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2118314586617352391" target="_blank" rel="noopener noreferrer" aria-label="Watch Humo y Ron on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/calor-de-medianoche.jpg" alt="Still from Calor de Medianoche" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Calor de Medianoche</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/5QNFyMkB1B8" target="_blank" rel="noopener noreferrer" aria-label="Watch Calor de Medianoche on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2116019686932656348" target="_blank" rel="noopener noreferrer" aria-label="Watch Calor de Medianoche on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/menos-por-mas.jpg" alt="Still from Menos Por Más" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Menos Por Más</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/zxYhvc9ZphQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Menos Por Más on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2114676616315928685" target="_blank" rel="noopener noreferrer" aria-label="Watch Menos Por Más on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/con-la-que-me-quedo.jpg" alt="Still from Con La Que Me Quedo" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Con La Que Me Quedo</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/R82vVh2PWvk" target="_blank" rel="noopener noreferrer" aria-label="Watch Con La Que Me Quedo on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2112866784454025344" target="_blank" rel="noopener noreferrer" aria-label="Watch Con La Que Me Quedo on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-      </ul>
-        </div>
-      </details>
-      <details class="lang-panel" id="lang-hindi-punjabi">
-        <summary class="lang-card" aria-label="Hindi / Punjabi, 6 songs. Play / See songs">
-          <span class="lang-card-thumb">
-            <img src="assets/thumbs/barfan-ch-bhangra.jpg" alt="" width="675" height="1200">
-          </span>
-          <span class="lang-card-copy">
-            <h3 class="lang-card-name">Hindi / Punjabi</h3>
-            <span class="lang-card-count">6 songs</span>
-          </span>
-          <span class="lang-card-cta">
-            <span class="cta-closed">Play / See songs</span>
-            <span class="cta-open">Close</span>
-          </span>
-        </summary>
-        <div class="lang-songs">
-      <ul class="grid">
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/barfan-ch-bhangra.jpg" alt="Still from Barfan 'Ch Bhangra" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Barfan 'Ch Bhangra</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/494nEEbcW1s" target="_blank" rel="noopener noreferrer" aria-label="Watch Barfan 'Ch Bhangra on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2127540584760172632" target="_blank" rel="noopener noreferrer" aria-label="Watch Barfan 'Ch Bhangra on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/battery-low-dil-full.jpg" alt="Still from Battery Low, Dil Full" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Battery Low, Dil Full</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/YqG-g_ku5gg" target="_blank" rel="noopener noreferrer" aria-label="Watch Battery Low, Dil Full on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2121942100140855484" target="_blank" rel="noopener noreferrer" aria-label="Watch Battery Low, Dil Full on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/jutti-jagdi.jpg" alt="Still from Jutti Jagdi" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Jutti Jagdi</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/nYbCVYGhcM8" target="_blank" rel="noopener noreferrer" aria-label="Watch Jutti Jagdi on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2121580661148389516" target="_blank" rel="noopener noreferrer" aria-label="Watch Jutti Jagdi on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/banta-thaah.jpg" alt="Still from Banta Thaah" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Banta Thaah</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/RmXy6vbSSR8" target="_blank" rel="noopener noreferrer" aria-label="Watch Banta Thaah on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2121227839747854521" target="_blank" rel="noopener noreferrer" aria-label="Watch Banta Thaah on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/dil-di-boli.jpg" alt="Still from Dil Di Boli" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Dil Di Boli</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/9eNJkelOlpk" target="_blank" rel="noopener noreferrer" aria-label="Watch Dil Di Boli on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2117951932681613637" target="_blank" rel="noopener noreferrer" aria-label="Watch Dil Di Boli on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/bulla.jpg" alt="Still from Bulla" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Bulla</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/xh_VY0GsB7Y" target="_blank" rel="noopener noreferrer" aria-label="Watch Bulla on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2111538312876040392" target="_blank" rel="noopener noreferrer" aria-label="Watch Bulla on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-      </ul>
-        </div>
-      </details>
-      <details class="lang-panel" id="lang-arabic">
-        <summary class="lang-card" aria-label="Arabic, 2 songs. Play / See songs">
-          <span class="lang-card-thumb">
-            <img src="assets/thumbs/yalla-noros.jpg" alt="" width="675" height="1200">
-          </span>
-          <span class="lang-card-copy">
-            <h3 class="lang-card-name">Arabic</h3>
-            <span class="lang-card-count">2 songs</span>
-          </span>
-          <span class="lang-card-cta">
-            <span class="cta-closed">Play / See songs</span>
-            <span class="cta-open">Close</span>
-          </span>
-        </summary>
-        <div class="lang-songs">
-      <ul class="grid">
-                <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/yalla-noros.jpg" alt="Still from Yalla Nor'os" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Yalla Nor'os</h3>
-                <p>Dec 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/watch?v=CFBdfYYTLQw" target="_blank" rel="noopener noreferrer" aria-label="Watch Yalla Nor'os on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2127906721834377426" target="_blank" rel="noopener noreferrer" aria-label="Watch Yalla Nor'os on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/ya-wlad.jpg" alt="Still from Ya Wlad" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Ya Wlad</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/watch?v=qjR12sz27_Y" target="_blank" rel="noopener noreferrer" aria-label="Watch Ya Wlad on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2126322577299644740" target="_blank" rel="noopener noreferrer" aria-label="Watch Ya Wlad on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        
-      </ul>
-        </div>
-      </details>
-      <details class="lang-panel" id="lang-portuguese">
-        <summary class="lang-card" aria-label="Portuguese, 7 songs. Play / See songs">
-          <span class="lang-card-thumb">
-            <img src="assets/thumbs/a-mare.jpg" alt="" width="675" height="1200">
-          </span>
-          <span class="lang-card-copy">
-            <h3 class="lang-card-name">Portuguese</h3>
-            <span class="lang-card-count">7 songs</span>
-          </span>
-          <span class="lang-card-cta">
-            <span class="cta-closed">Play / See songs</span>
-            <span class="cta-open">Close</span>
-          </span>
-        </summary>
-        <div class="lang-songs">
-      <ul class="grid">
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/a-mare.jpg" alt="Still from A Maré" width="675" height="1200">
-              <div class="card-meta">
-                <h3>A Maré</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/OFIOA_QEFg8" target="_blank" rel="noopener noreferrer" aria-label="Watch A Maré on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2125566099429232969" target="_blank" rel="noopener noreferrer" aria-label="Watch A Maré on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/xeque.jpg" alt="Still from Xeque" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Xeque</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/AvrRX9uBi8M" target="_blank" rel="noopener noreferrer" aria-label="Watch Xeque on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2125391282969461158" target="_blank" rel="noopener noreferrer" aria-label="Watch Xeque on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/cartas-sem-remetente.jpg" alt="Still from Cartas Sem Remetente" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Cartas Sem Remetente</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/tGlEGWrf9Pw" target="_blank" rel="noopener noreferrer" aria-label="Watch Cartas Sem Remetente on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2124498013347336295" target="_blank" rel="noopener noreferrer" aria-label="Watch Cartas Sem Remetente on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/nao-solta.jpg" alt="Still from Não Solta" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Não Solta</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/Wo3KHfyDZSg" target="_blank" rel="noopener noreferrer" aria-label="Watch Não Solta on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2123753064486100995" target="_blank" rel="noopener noreferrer" aria-label="Watch Não Solta on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/a-luz-acesa.jpg" alt="Still from A Luz Acesa" width="675" height="1200">
-              <div class="card-meta">
-                <h3>A Luz Acesa</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/WNhTDPrZVxQ" target="_blank" rel="noopener noreferrer" aria-label="Watch A Luz Acesa on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2123032208118034437" target="_blank" rel="noopener noreferrer" aria-label="Watch A Luz Acesa on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/bateria-baixa.jpg" alt="Still from Bateria Baixa" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Bateria Baixa</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/XB239xzdfYE" target="_blank" rel="noopener noreferrer" aria-label="Watch Bateria Baixa on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2117595225371926637" target="_blank" rel="noopener noreferrer" aria-label="Watch Bateria Baixa on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/a-mesa.jpg" alt="Still from A Mesa" width="675" height="1200">
-              <div class="card-meta">
-                <h3>A Mesa</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/eLmcp5uBssw" target="_blank" rel="noopener noreferrer" aria-label="Watch A Mesa on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2108642522805191069" target="_blank" rel="noopener noreferrer" aria-label="Watch A Mesa on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-      </ul>
-        </div>
-      </details>
-      <details class="lang-panel" id="lang-japanese">
-        <summary class="lang-card" aria-label="Japanese, 4 songs. Play / See songs">
-          <span class="lang-card-thumb">
-            <img src="assets/thumbs/kintsugi.jpg" alt="" width="675" height="1200">
-          </span>
-          <span class="lang-card-copy">
-            <h3 class="lang-card-name">Japanese</h3>
-            <span class="lang-card-count">4 songs</span>
-          </span>
-          <span class="lang-card-cta">
-            <span class="cta-closed">Play / See songs</span>
-            <span class="cta-open">Close</span>
-          </span>
-        </summary>
-        <div class="lang-songs">
-      <ul class="grid">
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/kintsugi.jpg" alt="Still from Kintsugi" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Kintsugi</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/IjYKQuGkyIQ" target="_blank" rel="noopener noreferrer" aria-label="Watch Kintsugi on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2122305820213870934" target="_blank" rel="noopener noreferrer" aria-label="Watch Kintsugi on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/kitsune-no-koi.jpg" alt="Still from Kitsune no Koi" width="720" height="1280">
-              <div class="card-meta">
-                <h3>Kitsune no Koi</h3>
-                <p>Nov 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/J11NMFwc8ps" target="_blank" rel="noopener noreferrer" aria-label="Watch Kitsune no Koi on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2119764843590754341" target="_blank" rel="noopener noreferrer" aria-label="Watch Kitsune no Koi on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/ame-no-ato.jpg" alt="Still from Ame no ato" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Ame no ato</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/d4MNLlTmrVg" target="_blank" rel="noopener noreferrer" aria-label="Watch Ame no ato on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2109632811389112565" target="_blank" rel="noopener noreferrer" aria-label="Watch Ame no ato on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/after-the-rain.jpg" alt="Still from After the Rain" width="675" height="1200">
-              <div class="card-meta">
-                <h3>After the Rain</h3>
-                <p>Oct 2026</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://youtu.be/c_Yy9S5qUyI" target="_blank" rel="noopener noreferrer" aria-label="Watch After the Rain on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2111594929705398353" target="_blank" rel="noopener noreferrer" aria-label="Watch After the Rain on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-      </ul>
-        </div>
-      </details>
-      <details class="lang-panel" id="lang-more">
-        <summary class="lang-card" aria-label="More languages, 7 songs. Play / See songs">
-          <span class="lang-card-thumb">
-            <img src="assets/thumbs/dumchit-dumchit.jpg" alt="" width="675" height="1200">
-          </span>
-          <span class="lang-card-copy">
-            <h3 class="lang-card-name">More languages</h3>
-            <span class="lang-card-count">7 songs</span>
-          </span>
-          <span class="lang-card-cta">
-            <span class="cta-closed">Play / See songs</span>
-            <span class="cta-open">Close</span>
-          </span>
-        </summary>
-        <div class="lang-songs">
-      <ul class="grid">
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/il-custode.jpg" alt="Still from Il Custode" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Il Custode</h3>
-                <p>Dec 2026</p>
-                <p class="song-lang">Italian</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/watch?v=4l0yEHTFSGs" target="_blank" rel="noopener noreferrer" aria-label="Watch Il Custode on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2128264789793341464" target="_blank" rel="noopener noreferrer" aria-label="Watch Il Custode on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/dumchit-dumchit.jpg" alt="Still from Dumchit Dumchit" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Dumchit Dumchit</h3>
-                <p>Nov 2026</p>
-                <p class="song-lang">Korean</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/HBqBghNoClA" target="_blank" rel="noopener noreferrer" aria-label="Watch Dumchit Dumchit on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2126001276018127106" target="_blank" rel="noopener noreferrer" aria-label="Watch Dumchit Dumchit on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/barchetta.jpg" alt="Still from Barchetta" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Barchetta</h3>
-                <p>Nov 2026</p>
-                <p class="song-lang">Italian</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/sqZsW7X7tM8" target="_blank" rel="noopener noreferrer" aria-label="Watch Barchetta on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2117227106933588442" target="_blank" rel="noopener noreferrer" aria-label="Watch Barchetta on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/molnlammet.jpg" alt="Still from Molnlammet" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Molnlammet</h3>
-                <p>Oct 2026</p>
-                <p class="song-lang">Swedish</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/3cO9A_VxCVg" target="_blank" rel="noopener noreferrer" aria-label="Watch Molnlammet on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2111448731849814202" target="_blank" rel="noopener noreferrer" aria-label="Watch Molnlammet on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/ljos.jpg" alt="Still from Ljós" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Ljós</h3>
-                <p>Oct 2026</p>
-                <p class="song-lang">Icelandic</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/o4nkb-vY9CE" target="_blank" rel="noopener noreferrer" aria-label="Watch Ljós on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2110813254599704887" target="_blank" rel="noopener noreferrer" aria-label="Watch Ljós on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/son-isik.jpg" alt="Still from Son Işık" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Son Işık</h3>
-                <p>Oct 2026</p>
-                <p class="song-lang">Turkish</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/1Ah3tN6PfMU" target="_blank" rel="noopener noreferrer" aria-label="Watch Son Işık on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2110463604592160771" target="_blank" rel="noopener noreferrer" aria-label="Watch Son Işık on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <div class="card-thumb">
-              <img src="assets/thumbs/le-bouton.jpg" alt="Still from Le bouton" width="675" height="1200">
-              <div class="card-meta">
-                <h3>Le bouton</h3>
-                <p>Oct 2026</p>
-                <p class="song-lang">French</p>
-              </div>
-            </div>
-          <div class="card-links">
-            <a class="icon-btn icon-btn-yt" href="https://www.youtube.com/shorts/QwHZkBqDJAM" target="_blank" rel="noopener noreferrer" aria-label="Watch Le bouton on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.5 6.2a3.04 3.04 0 0 0-2.14-2.15C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.36.45A3.04 3.04 0 0 0 .5 6.2 31.9 31.9 0 0 0 0 12a31.9 31.9 0 0 0 .5 5.8 3.04 3.04 0 0 0 2.14 2.15C4.5 20.4 12 20.4 12 20.4s7.5 0 9.36-.45a3.04 3.04 0 0 0 2.14-2.15A31.9 31.9 0 0 0 24 12a31.9 31.9 0 0 0-.5-5.8Z"/><path fill="#fff" d="M9.75 15.57V8.43L15.84 12 9.75 15.57Z"/></svg></a>
-            <a class="icon-btn icon-btn-x" href="https://x.com/grokbotstudios/status/2108955487915983290" target="_blank" rel="noopener noreferrer" aria-label="Watch Le bouton on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.81-5.96 6.81H1.68l7.73-8.84L1.25 2.25h6.81l4.71 6.23 5.47-6.23Zm-1.16 17.52h1.83L7.08 4.09H5.12l11.96 15.68Z"/></svg></a>
-          </div>
-          </article>
-        </li>
-      </ul>
-        </div>
-      </details>
-      </div>
-        </section>
-
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div class="section-head">
-        <p class="eyebrow">The studio</p>
-        <h2 id="about-title">About</h2>
-      </div>
-      <div class="about-copy">
-        <p>GrokBot Studios is a small studio by SM, the music and film side of SM Productions. We write original songs and direct AI-made music videos in languages from around the world, then share them as short films.</p>
-        <p>New work goes up on X and YouTube first. If a film stays with you, we would love to hear from you there.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>© 2026 SM Productions &amp; GrokBot Studios. All Rights Reserved. Music generated via Suno.</p>
-    <p class="footer-links">
-      <a href="https://x.com/grokbotstudios" target="_blank" rel="noopener noreferrer">X @grokbotstudios</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://www.youtube.com/@grokbotstudios" target="_blank" rel="noopener noreferrer">YouTube @grokbotstudios</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://www.instagram.com/grokbotstudios/" target="_blank" rel="noopener noreferrer">Instagram @grokbotstudios</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://www.tiktok.com/@grokbotstudios" target="_blank" rel="noopener noreferrer">TikTok @grokbotstudios</a>
-    </p>
-  </footer>
-
-  <script>
+<a class="skip" href="#releases">Skip to releases</a>
+<div class="welcome-banner">
+<p>Welcome to grokbotstudios. You can see our full content on <a href="https://x.com/grokbotstudios" rel="noopener noreferrer" target="_blank">X</a> and <a href="https://www.youtube.com/@grokbotstudios?sub_confirmation=1" rel="noopener noreferrer" target="_blank">YouTube</a>. If you like it, please follow, share, and help our channel grow.</p>
+</div>
+<header class="site-header">
+<a aria-label="GrokBot Studios home" class="wordmark" href="#top">
+<span aria-hidden="true" class="mark">G</span>
+<span class="wordmark-text">GrokBot Studios</span>
+</a>
+<nav aria-label="Primary">
+<a href="#releases">Releases</a>
+<a href="#about">About</a>
+<a href="documentaries.html">Documentaries</a>
+<a class="nav-ext" href="https://x.com/grokbotstudios" rel="noopener noreferrer" target="_blank">X</a>
+<a class="nav-ext" href="https://www.youtube.com/@grokbotstudios?sub_confirmation=1" rel="noopener noreferrer" target="_blank">YouTube</a>
+<a class="nav-ext" href="https://www.instagram.com/grokbotstudios/" rel="noopener noreferrer" target="_blank">Instagram</a>
+<a class="nav-ext" href="https://www.tiktok.com/@grokbotstudios" rel="noopener noreferrer" target="_blank">TikTok</a>
+</nav>
+</header>
+<main id="top">
+<h1 class="visually-hidden">GrokBot Studios</h1>
+<section aria-labelledby="releases-title" class="section" id="releases">
+<div aria-labelledby="featured-title" class="featured" data-lang="italian" id="featured">
+<div class="featured-inner">
+<p class="eyebrow">Newest release</p>
+<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs">
+<button aria-label="Play Il Custode" class="player-poster" type="button">
+<img alt="Still from Il Custode" height="1200" src="assets/thumbs/il-custode.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="featured-copy">
+<h2 id="featured-title">Il Custode</h2>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Italian</p>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=4l0yEHTFSGs" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2128264789793341464" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</div>
+</div>
+      <nav aria-label="Filter songs by language" class="lang-filter" id="lang-filter">
+<a class="is-active" data-filter="all" href="#lang-all">All</a>
+<a data-filter="english" href="#lang-english">English</a>
+<a data-filter="spanish" href="#lang-spanish">Spanish</a>
+<a data-filter="portuguese" href="#lang-portuguese">Portuguese</a>
+<a data-filter="punjabi" href="#lang-punjabi">Punjabi</a>
+<a data-filter="japanese" href="#lang-japanese">Japanese</a>
+<a data-filter="french" href="#lang-french">French</a>
+<a data-filter="italian" href="#lang-italian">Italian</a>
+<a data-filter="swedish" href="#lang-swedish">Swedish</a>
+<a data-filter="icelandic" href="#lang-icelandic">Icelandic</a>
+<a data-filter="turkish" href="#lang-turkish">Turkish</a>
+<a data-filter="arabic" href="#lang-arabic">Arabic</a>
+<a data-filter="korean" href="#lang-korean">Korean</a>
+</nav>
+</div>
+      <div class="release-group" id="new-releases">
+<h2 class="group-title" id="releases-title">New releases</h2>
+<ul class="grid">
+<li class="song-item" data-lang="italian">
+<article class="card" data-lang="italian" id="il-custode">
+<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs">
+<button aria-label="Play Il Custode" class="player-poster" type="button">
+<img alt="Still from Il Custode" height="1200" src="assets/thumbs/il-custode.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Il Custode</h3>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Italian</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=4l0yEHTFSGs" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2128264789793341464" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="arabic">
+<article class="card" data-lang="arabic" id="yalla-noros">
+<div class="player" data-title="Play Yalla Nor'os" data-youtube="CFBdfYYTLQw">
+<button aria-label="Play Yalla Nor'os" class="player-poster" type="button">
+<img alt="Still from Yalla Nor'os" height="1200" src="assets/thumbs/yalla-noros.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Yalla Nor'os</h3>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Arabic</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=CFBdfYYTLQw" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2127906721834377426" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="punjabi">
+<article class="card" data-lang="punjabi" id="barfan-ch-bhangra">
+<div class="player" data-title="Play Barfan 'Ch Bhangra" data-youtube="494nEEbcW1s">
+<button aria-label="Play Barfan 'Ch Bhangra" class="player-poster" type="button">
+<img alt="Still from Barfan 'Ch Bhangra" height="1200" src="assets/thumbs/barfan-ch-bhangra.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Barfan 'Ch Bhangra</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Punjabi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/494nEEbcW1s" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2127540584760172632" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="arabic">
+<article class="card" data-lang="arabic" id="ya-wlad">
+<div class="player" data-title="Play Ya Wlad" data-youtube="qjR12sz27_Y">
+<button aria-label="Play Ya Wlad" class="player-poster" type="button">
+<img alt="Still from Ya Wlad" height="1200" src="assets/thumbs/ya-wlad.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Ya Wlad</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Arabic</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=qjR12sz27_Y" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2126322577299644740" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="korean">
+<article class="card" data-lang="korean" id="dumchit-dumchit">
+<div class="player" data-title="Play Dumchit Dumchit" data-youtube="HBqBghNoClA">
+<button aria-label="Play Dumchit Dumchit" class="player-poster" type="button">
+<img alt="Still from Dumchit Dumchit" height="1200" src="assets/thumbs/dumchit-dumchit.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Dumchit Dumchit</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Korean</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/HBqBghNoClA" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2126001276018127106" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="portuguese">
+<article class="card" data-lang="portuguese" id="cartas-sem-remetente">
+<div class="player" data-title="Play Cartas Sem Remetente" data-youtube="tGlEGWrf9Pw">
+<button aria-label="Play Cartas Sem Remetente" class="player-poster" type="button">
+<img alt="Still from Cartas Sem Remetente" height="1200" src="assets/thumbs/cartas-sem-remetente.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Cartas Sem Remetente</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Portuguese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/tGlEGWrf9Pw" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2124498013347336295" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+</ul>
+</div>
+<article class="album album-compact" id="album-npwp">
+<div class="album-art">
+<img alt="Cover of the album No Pleasure Without Pain" height="640" src="assets/thumbs/no-pleasure-without-pain.jpg" width="640"/>
+</div>
+<div class="album-copy">
+<p class="eyebrow">Album · 7 songs</p>
+<h3>No Pleasure Without Pain</h3>
+<p>Out now. A seven-song album from SM Productions, announced on X on November 13, 2026.</p>
+<div class="cta">
+<a class="btn btn-gold" href="https://x.com/grokbotstudios/status/2121367140552884653" rel="noopener noreferrer" target="_blank">Announcement on X</a>
+<a class="btn btn-ghost" href="https://open.spotify.com/album/01Ew2FERR7w04EOyijmoiS" rel="noopener noreferrer" target="_blank">Listen on Spotify</a>
+</div>
+<div class="album-embeds">
+<div class="spotify-embed" data-spotify-album="01Ew2FERR7w04EOyijmoiS">
+<button aria-label="Load the Spotify player for No Pleasure Without Pain" class="spotify-load" type="button">Play album on Spotify</button>
+</div>
+<div class="album-tweet">
+<blockquote class="twitter-tweet" data-theme="dark"><p dir="ltr" lang="en">We're conditioned to chase pleasure and run from pain. Yet the pleasure we seek is also the cause of our pain.<br/><br/>No Pleasure Without Pain, 7 songs, out now:<a href="https://t.co/Xio38NKOIS">https://t.co/Xio38NKOIS</a><br/><br/>Do you see a connection between pleasure and pain in your life?<br/>Please follow for more.</p>— S M (@grokbotstudios) <a href="https://x.com/grokbotstudios/status/2121367140552884653?ref_src=twsrc%5Etfw">November 13, 2026</a></blockquote>
+</div>
+</div></div>
+</article>
+<h2 class="group-title" id="browse-languages">Browse by language</h2>
+<div aria-label="Jump to a release group" class="lang-chips" role="navigation">
+<a href="#new-releases">New releases</a>
+<a href="#lang-english">English</a>
+<a href="#lang-spanish">Spanish</a>
+<a href="#lang-hindi-punjabi">Hindi / Punjabi</a>
+<a href="#lang-arabic">Arabic</a>
+<a href="#lang-portuguese">Portuguese</a>
+<a href="#lang-japanese">Japanese</a>
+<a href="#lang-more">More languages</a>
+</div>
+<div class="lang-list">
+<details class="lang-panel" id="lang-english">
+<summary aria-label="English, 12 songs. Play / See songs" class="lang-card">
+<span class="lang-card-thumb">
+<img alt="" height="1200" src="assets/thumbs/unweave.jpg" width="675"/>
+</span>
+<span class="lang-card-copy">
+<h3 class="lang-card-name">English</h3>
+<span class="lang-card-count">12 songs</span>
+</span>
+<span class="lang-card-cta">
+<span class="cta-closed">Play / See songs</span>
+<span class="cta-open">Close</span>
+</span>
+</summary>
+<div class="lang-songs">
+<ul class="grid">
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="unweave">
+<div class="player" data-title="Play Unweave" data-youtube="F3ZzLA-BXz0">
+<button aria-label="Play Unweave" class="player-poster" type="button">
+<img alt="Still from Unweave" height="1200" src="assets/thumbs/unweave.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Unweave</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/F3ZzLA-BXz0" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2120853967433302372" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="smoke-signals">
+<div class="player" data-title="Play Smoke Signals" data-youtube="3Ox2Zcu5wok">
+<button aria-label="Play Smoke Signals" class="player-poster" type="button">
+<img alt="Still from Smoke Signals" height="1200" src="assets/thumbs/smoke-signals.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Smoke Signals</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/3Ox2Zcu5wok" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2120493066649792642" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="last-message">
+<div class="player" data-title="Play Last Message" data-youtube="fLBSQ_Wpn9g">
+<button aria-label="Play Last Message" class="player-poster" type="button">
+<img alt="Still from Last Message" height="1200" src="assets/thumbs/last-message.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Last Message</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/fLBSQ_Wpn9g" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2120125880840167508" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="skin-deep">
+<div class="player" data-title="Play Skin Deep" data-youtube="Q0RYOGFeet8">
+<button aria-label="Play Skin Deep" class="player-poster" type="button">
+<img alt="Still from Skin Deep" height="1200" src="assets/thumbs/skin-deep.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Skin Deep</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/Q0RYOGFeet8" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2119837469575200810" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="drowning-in-you">
+<div class="player" data-title="Play Drowning In You" data-youtube="X7hkiXq2kp4">
+<button aria-label="Play Drowning In You" class="player-poster" type="button">
+<img alt="Still from Drowning In You" height="1200" src="assets/thumbs/drowning-in-you.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Drowning In You</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/X7hkiXq2kp4" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2116127408269271403" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="this-time-itll-work">
+<div class="player" data-title="Play This Time It'll Work" data-youtube="4XZLvwu1VUw">
+<button aria-label="Play This Time It'll Work" class="player-poster" type="button">
+<img alt="Still from This Time It'll Work" height="1200" src="assets/thumbs/this-time-itll-work.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>This Time It'll Work</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/4XZLvwu1VUw" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2115038001994645975" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="no-reflection">
+<div class="player" data-title="Play No Reflection" data-youtube="QL1mmdj8RC8">
+<button aria-label="Play No Reflection" class="player-poster" type="button">
+<img alt="Still from No Reflection" height="1200" src="assets/thumbs/no-reflection.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>No Reflection</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/QL1mmdj8RC8" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2113587516184105075" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="same-show-different-channel">
+<div class="player" data-title="Play Same Show Different Channel" data-youtube="UIb5pJbwQas">
+<button aria-label="Play Same Show Different Channel" class="player-poster" type="button">
+<img alt="Still from Same Show Different Channel" height="1200" src="assets/thumbs/same-show-different-channel.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Same Show Different Channel</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/UIb5pJbwQas" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2113300446282670286" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="row-me-slow">
+<div class="player" data-title="Play Row Me Slow" data-youtube="05FcH7LzyRM">
+<button aria-label="Play Row Me Slow" class="player-poster" type="button">
+<img alt="Still from Row Me Slow" height="1200" src="assets/thumbs/row-me-slow.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Row Me Slow</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/05FcH7LzyRM" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2112321109404344496" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="hands-of-light">
+<div class="player" data-title="Play Hands of Light" data-youtube="0DsfZBJ-xv0">
+<button aria-label="Play Hands of Light" class="player-poster" type="button">
+<img alt="Still from Hands of Light" height="1200" src="assets/thumbs/hands-of-light.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Hands of Light</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/0DsfZBJ-xv0" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2112192318619230650" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="breaking-news-again">
+<div class="player" data-title="Play Breaking News Again" data-youtube="UrTPwSdmxqQ">
+<button aria-label="Play Breaking News Again" class="player-poster" type="button">
+<img alt="Still from Breaking News Again" height="1200" src="assets/thumbs/breaking-news-again.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Breaking News Again</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/UrTPwSdmxqQ" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2111807481290629462" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="english">
+<article class="card" data-lang="english" id="the-long-white-table">
+<div class="player" data-title="Play The Long White Table" data-youtube="tw0dTkz-i7I">
+<button aria-label="Play The Long White Table" class="player-poster" type="button">
+<img alt="Still from The Long White Table" height="1200" src="assets/thumbs/the-long-white-table.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>The Long White Table</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">English</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/tw0dTkz-i7I" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2111085200805335067" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+</ul>
+</div>
+</details>
+<details class="lang-panel" id="lang-spanish">
+<summary aria-label="Spanish, 8 songs. Play / See songs" class="lang-card">
+<span class="lang-card-thumb">
+<img alt="" height="1200" src="assets/thumbs/el-afinador.jpg" width="675"/>
+</span>
+<span class="lang-card-copy">
+<h3 class="lang-card-name">Spanish</h3>
+<span class="lang-card-count">8 songs</span>
+</span>
+<span class="lang-card-cta">
+<span class="cta-closed">Play / See songs</span>
+<span class="cta-open">Close</span>
+</span>
+</summary>
+<div class="lang-songs">
+<ul class="grid">
+<li class="song-item" data-lang="spanish">
+<article class="card" data-lang="spanish" id="el-afinador">
+<div class="player" data-title="Play El Afinador" data-youtube="Yl4dQ2JGlqo">
+<button aria-label="Play El Afinador" class="player-poster" type="button">
+<img alt="Still from El Afinador" height="1200" src="assets/thumbs/el-afinador.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>El Afinador</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Spanish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/Yl4dQ2JGlqo" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2124841552342040664" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="spanish">
+<article class="card" data-lang="spanish" id="cinta-de-medianoche">
+<div class="player" data-title="Play Cinta de Medianoche" data-youtube="z4rzyVXAoBU">
+<button aria-label="Play Cinta de Medianoche" class="player-poster" type="button">
+<img alt="Still from Cinta de Medianoche" height="1200" src="assets/thumbs/cinta-de-medianoche.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Cinta de Medianoche</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Spanish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/z4rzyVXAoBU" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2124116699465060461" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="spanish">
+<article class="card" data-lang="spanish" id="telon">
+<div class="player" data-title="Play Telón" data-youtube="2YSPj6CaH18">
+<button aria-label="Play Telón" class="player-poster" type="button">
+<img alt="Still from Telón" height="1200" src="assets/thumbs/telon.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Telón</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Spanish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/2YSPj6CaH18" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2123391100488409124" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="spanish">
+<article class="card" data-lang="spanish" id="anden-nueve">
+<div class="player" data-title="Play Andén Nueve" data-youtube="RK3fluyTAJM">
+<button aria-label="Play Andén Nueve" class="player-poster" type="button">
+<img alt="Still from Andén Nueve" height="1200" src="assets/thumbs/anden-nove.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Andén Nueve</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Spanish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=RK3fluyTAJM" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2122667028037173712" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="spanish">
+<article class="card" data-lang="spanish" id="humo-y-ron">
+<div class="player" data-title="Play Humo y Ron" data-youtube="3BoWdR-uDrY">
+<button aria-label="Play Humo y Ron" class="player-poster" type="button">
+<img alt="Still from Humo y Ron" height="1200" src="assets/thumbs/humo-y-ron.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Humo y Ron</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Spanish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/3BoWdR-uDrY" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2118314586617352391" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="spanish">
+<article class="card" data-lang="spanish" id="calor-de-medianoche">
+<div class="player" data-title="Play Calor de Medianoche" data-youtube="5QNFyMkB1B8">
+<button aria-label="Play Calor de Medianoche" class="player-poster" type="button">
+<img alt="Still from Calor de Medianoche" height="1200" src="assets/thumbs/calor-de-medianoche.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Calor de Medianoche</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Spanish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/5QNFyMkB1B8" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2116019686932656348" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="spanish">
+<article class="card" data-lang="spanish" id="menos-por-mas">
+<div class="player" data-title="Play Menos Por Más" data-youtube="zxYhvc9ZphQ">
+<button aria-label="Play Menos Por Más" class="player-poster" type="button">
+<img alt="Still from Menos Por Más" height="1200" src="assets/thumbs/menos-por-mas.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Menos Por Más</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Spanish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/zxYhvc9ZphQ" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2114676616315928685" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="spanish">
+<article class="card" data-lang="spanish" id="con-la-que-me-quedo">
+<div class="player" data-title="Play Con La Que Me Quedo" data-youtube="R82vVh2PWvk">
+<button aria-label="Play Con La Que Me Quedo" class="player-poster" type="button">
+<img alt="Still from Con La Que Me Quedo" height="1200" src="assets/thumbs/con-la-que-me-quedo.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Con La Que Me Quedo</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Spanish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/R82vVh2PWvk" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2112866784454025344" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+</ul>
+</div>
+</details>
+<details class="lang-panel" id="lang-hindi-punjabi">
+<summary aria-label="Hindi / Punjabi, 6 songs. Play / See songs" class="lang-card">
+<span class="lang-card-thumb">
+<img alt="" height="1200" src="assets/thumbs/barfan-ch-bhangra.jpg" width="675"/>
+</span>
+<span class="lang-card-copy">
+<h3 class="lang-card-name">Hindi / Punjabi</h3>
+<span class="lang-card-count">6 songs</span>
+</span>
+<span class="lang-card-cta">
+<span class="cta-closed">Play / See songs</span>
+<span class="cta-open">Close</span>
+</span>
+</summary>
+<div class="lang-songs">
+<ul class="grid">
+<li class="song-item" data-lang="punjabi">
+<article class="card" data-lang="punjabi" id="barfan-ch-bhangra-in-hindi-punjabi">
+<div class="player" data-title="Play Barfan 'Ch Bhangra" data-youtube="494nEEbcW1s">
+<button aria-label="Play Barfan 'Ch Bhangra" class="player-poster" type="button">
+<img alt="Still from Barfan 'Ch Bhangra" height="1200" src="assets/thumbs/barfan-ch-bhangra.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Barfan 'Ch Bhangra</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Punjabi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/494nEEbcW1s" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2127540584760172632" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="punjabi">
+<article class="card" data-lang="punjabi" id="battery-low-dil-full">
+<div class="player" data-title="Play Battery Low, Dil Full" data-youtube="YqG-g_ku5gg">
+<button aria-label="Play Battery Low, Dil Full" class="player-poster" type="button">
+<img alt="Still from Battery Low, Dil Full" height="1200" src="assets/thumbs/battery-low-dil-full.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Battery Low, Dil Full</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Punjabi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/YqG-g_ku5gg" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2121942100140855484" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="punjabi">
+<article class="card" data-lang="punjabi" id="jutti-jagdi">
+<div class="player" data-title="Play Jutti Jagdi" data-youtube="nYbCVYGhcM8">
+<button aria-label="Play Jutti Jagdi" class="player-poster" type="button">
+<img alt="Still from Jutti Jagdi" height="1200" src="assets/thumbs/jutti-jagdi.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Jutti Jagdi</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Punjabi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/nYbCVYGhcM8" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2121580661148389516" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="punjabi">
+<article class="card" data-lang="punjabi" id="banta-thaah">
+<div class="player" data-title="Play Banta Thaah" data-youtube="RmXy6vbSSR8">
+<button aria-label="Play Banta Thaah" class="player-poster" type="button">
+<img alt="Still from Banta Thaah" height="1200" src="assets/thumbs/banta-thaah.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Banta Thaah</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Punjabi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/RmXy6vbSSR8" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2121227839747854521" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="punjabi">
+<article class="card" data-lang="punjabi" id="dil-di-boli">
+<div class="player" data-title="Play Dil Di Boli" data-youtube="9eNJkelOlpk">
+<button aria-label="Play Dil Di Boli" class="player-poster" type="button">
+<img alt="Still from Dil Di Boli" height="1200" src="assets/thumbs/dil-di-boli.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Dil Di Boli</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Punjabi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/9eNJkelOlpk" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2117951932681613637" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="punjabi">
+<article class="card" data-lang="punjabi" id="bulla">
+<div class="player" data-title="Play Bulla" data-youtube="xh_VY0GsB7Y">
+<button aria-label="Play Bulla" class="player-poster" type="button">
+<img alt="Still from Bulla" height="1200" src="assets/thumbs/bulla.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Bulla</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Punjabi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/xh_VY0GsB7Y" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2111538312876040392" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+</ul>
+</div>
+</details>
+<details class="lang-panel" id="lang-arabic">
+<summary aria-label="Arabic, 2 songs. Play / See songs" class="lang-card">
+<span class="lang-card-thumb">
+<img alt="" height="1200" src="assets/thumbs/yalla-noros.jpg" width="675"/>
+</span>
+<span class="lang-card-copy">
+<h3 class="lang-card-name">Arabic</h3>
+<span class="lang-card-count">2 songs</span>
+</span>
+<span class="lang-card-cta">
+<span class="cta-closed">Play / See songs</span>
+<span class="cta-open">Close</span>
+</span>
+</summary>
+<div class="lang-songs">
+<ul class="grid">
+<li class="song-item" data-lang="arabic">
+<article class="card" data-lang="arabic" id="yalla-noros-in-arabic">
+<div class="player" data-title="Play Yalla Nor'os" data-youtube="CFBdfYYTLQw">
+<button aria-label="Play Yalla Nor'os" class="player-poster" type="button">
+<img alt="Still from Yalla Nor'os" height="1200" src="assets/thumbs/yalla-noros.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Yalla Nor'os</h3>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Arabic</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=CFBdfYYTLQw" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2127906721834377426" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="arabic">
+<article class="card" data-lang="arabic" id="ya-wlad-in-arabic">
+<div class="player" data-title="Play Ya Wlad" data-youtube="qjR12sz27_Y">
+<button aria-label="Play Ya Wlad" class="player-poster" type="button">
+<img alt="Still from Ya Wlad" height="1200" src="assets/thumbs/ya-wlad.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Ya Wlad</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Arabic</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=qjR12sz27_Y" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2126322577299644740" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+</ul>
+</div>
+</details>
+<details class="lang-panel" id="lang-portuguese">
+<summary aria-label="Portuguese, 7 songs. Play / See songs" class="lang-card">
+<span class="lang-card-thumb">
+<img alt="" height="1200" src="assets/thumbs/a-mare.jpg" width="675"/>
+</span>
+<span class="lang-card-copy">
+<h3 class="lang-card-name">Portuguese</h3>
+<span class="lang-card-count">7 songs</span>
+</span>
+<span class="lang-card-cta">
+<span class="cta-closed">Play / See songs</span>
+<span class="cta-open">Close</span>
+</span>
+</summary>
+<div class="lang-songs">
+<ul class="grid">
+<li class="song-item" data-lang="portuguese">
+<article class="card" data-lang="portuguese" id="a-mare">
+<div class="player" data-title="Play A Maré" data-youtube="OFIOA_QEFg8">
+<button aria-label="Play A Maré" class="player-poster" type="button">
+<img alt="Still from A Maré" height="1200" src="assets/thumbs/a-mare.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>A Maré</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Portuguese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/OFIOA_QEFg8" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2125566099429232969" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="portuguese">
+<article class="card" data-lang="portuguese" id="xeque">
+<div class="player" data-title="Play Xeque" data-youtube="AvrRX9uBi8M">
+<button aria-label="Play Xeque" class="player-poster" type="button">
+<img alt="Still from Xeque" height="1200" src="assets/thumbs/xeque.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Xeque</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Portuguese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/AvrRX9uBi8M" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2125391282969461158" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="portuguese">
+<article class="card" data-lang="portuguese" id="cartas-sem-remetente-in-portuguese">
+<div class="player" data-title="Play Cartas Sem Remetente" data-youtube="tGlEGWrf9Pw">
+<button aria-label="Play Cartas Sem Remetente" class="player-poster" type="button">
+<img alt="Still from Cartas Sem Remetente" height="1200" src="assets/thumbs/cartas-sem-remetente.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Cartas Sem Remetente</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Portuguese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/tGlEGWrf9Pw" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2124498013347336295" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="portuguese">
+<article class="card" data-lang="portuguese" id="nao-solta">
+<div class="player" data-title="Play Não Solta" data-youtube="Wo3KHfyDZSg">
+<button aria-label="Play Não Solta" class="player-poster" type="button">
+<img alt="Still from Não Solta" height="1200" src="assets/thumbs/nao-solta.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Não Solta</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Portuguese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/Wo3KHfyDZSg" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2123753064486100995" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="portuguese">
+<article class="card" data-lang="portuguese" id="a-luz-acesa">
+<div class="player" data-title="Play A Luz Acesa" data-youtube="WNhTDPrZVxQ">
+<button aria-label="Play A Luz Acesa" class="player-poster" type="button">
+<img alt="Still from A Luz Acesa" height="1200" src="assets/thumbs/a-luz-acesa.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>A Luz Acesa</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Portuguese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/WNhTDPrZVxQ" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2123032208118034437" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="portuguese">
+<article class="card" data-lang="portuguese" id="bateria-baixa">
+<div class="player" data-title="Play Bateria Baixa" data-youtube="XB239xzdfYE">
+<button aria-label="Play Bateria Baixa" class="player-poster" type="button">
+<img alt="Still from Bateria Baixa" height="1200" src="assets/thumbs/bateria-baixa.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Bateria Baixa</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Portuguese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/XB239xzdfYE" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2117595225371926637" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="portuguese">
+<article class="card" data-lang="portuguese" id="a-mesa">
+<div class="player" data-title="Play A Mesa" data-youtube="eLmcp5uBssw">
+<button aria-label="Play A Mesa" class="player-poster" type="button">
+<img alt="Still from A Mesa" height="1200" src="assets/thumbs/a-mesa.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>A Mesa</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Portuguese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/eLmcp5uBssw" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2108642522805191069" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+</ul>
+</div>
+</details>
+<details class="lang-panel" id="lang-japanese">
+<summary aria-label="Japanese, 4 songs. Play / See songs" class="lang-card">
+<span class="lang-card-thumb">
+<img alt="" height="1200" src="assets/thumbs/kintsugi.jpg" width="675"/>
+</span>
+<span class="lang-card-copy">
+<h3 class="lang-card-name">Japanese</h3>
+<span class="lang-card-count">4 songs</span>
+</span>
+<span class="lang-card-cta">
+<span class="cta-closed">Play / See songs</span>
+<span class="cta-open">Close</span>
+</span>
+</summary>
+<div class="lang-songs">
+<ul class="grid">
+<li class="song-item" data-lang="japanese">
+<article class="card" data-lang="japanese" id="kintsugi">
+<div class="player" data-title="Play Kintsugi" data-youtube="IjYKQuGkyIQ">
+<button aria-label="Play Kintsugi" class="player-poster" type="button">
+<img alt="Still from Kintsugi" height="1200" src="assets/thumbs/kintsugi.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Kintsugi</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Japanese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/IjYKQuGkyIQ" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2122305820213870934" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="japanese">
+<article class="card" data-lang="japanese" id="kitsune-no-koi">
+<div class="player" data-title="Play Kitsune no Koi" data-youtube="J11NMFwc8ps">
+<button aria-label="Play Kitsune no Koi" class="player-poster" type="button">
+<img alt="Still from Kitsune no Koi" height="1200" src="assets/thumbs/kitsune-no-koi.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Kitsune no Koi</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Japanese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/J11NMFwc8ps" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2119764843590754341" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="japanese">
+<article class="card" data-lang="japanese" id="ame-no-ato">
+<div class="player" data-title="Play Ame no ato" data-youtube="d4MNLlTmrVg">
+<button aria-label="Play Ame no ato" class="player-poster" type="button">
+<img alt="Still from Ame no ato" height="1200" src="assets/thumbs/ame-no-ato.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Ame no ato</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Japanese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/d4MNLlTmrVg" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2109632811389112565" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="japanese">
+<article class="card" data-lang="japanese" id="after-the-rain">
+<div class="player" data-title="Play After the Rain" data-youtube="c_Yy9S5qUyI">
+<button aria-label="Play After the Rain" class="player-poster" type="button">
+<img alt="Still from After the Rain" height="1200" src="assets/thumbs/after-the-rain.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>After the Rain</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Japanese</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=c_Yy9S5qUyI" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2111594929705398353" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+</ul>
+</div>
+</details>
+<details class="lang-panel" id="lang-more">
+<summary aria-label="More languages, 7 songs. Play / See songs" class="lang-card">
+<span class="lang-card-thumb">
+<img alt="" height="1200" src="assets/thumbs/dumchit-dumchit.jpg" width="675"/>
+</span>
+<span class="lang-card-copy">
+<h3 class="lang-card-name">More languages</h3>
+<span class="lang-card-count">7 songs</span>
+</span>
+<span class="lang-card-cta">
+<span class="cta-closed">Play / See songs</span>
+<span class="cta-open">Close</span>
+</span>
+</summary>
+<div class="lang-songs">
+<ul class="grid">
+<li class="song-item" data-lang="italian">
+<article class="card" data-lang="italian" id="il-custode-in-more">
+<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs">
+<button aria-label="Play Il Custode" class="player-poster" type="button">
+<img alt="Still from Il Custode" height="1200" src="assets/thumbs/il-custode.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Il Custode</h3>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Italian</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/watch?v=4l0yEHTFSGs" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2128264789793341464" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="korean">
+<article class="card" data-lang="korean" id="dumchit-dumchit-in-more">
+<div class="player" data-title="Play Dumchit Dumchit" data-youtube="HBqBghNoClA">
+<button aria-label="Play Dumchit Dumchit" class="player-poster" type="button">
+<img alt="Still from Dumchit Dumchit" height="1200" src="assets/thumbs/dumchit-dumchit.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Dumchit Dumchit</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Korean</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/HBqBghNoClA" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2126001276018127106" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="italian">
+<article class="card" data-lang="italian" id="barchetta">
+<div class="player" data-title="Play Barchetta" data-youtube="sqZsW7X7tM8">
+<button aria-label="Play Barchetta" class="player-poster" type="button">
+<img alt="Still from Barchetta" height="1200" src="assets/thumbs/barchetta.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Barchetta</h3>
+<p class="card-date">Nov 2026</p>
+<p class="song-lang">Italian</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/sqZsW7X7tM8" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2117227106933588442" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="swedish">
+<article class="card" data-lang="swedish" id="molnlammet">
+<div class="player" data-title="Play Molnlammet" data-youtube="3cO9A_VxCVg">
+<button aria-label="Play Molnlammet" class="player-poster" type="button">
+<img alt="Still from Molnlammet" height="1200" src="assets/thumbs/molnlammet.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Molnlammet</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Swedish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/3cO9A_VxCVg" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2111448731849814202" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="icelandic">
+<article class="card" data-lang="icelandic" id="ljos">
+<div class="player" data-title="Play Ljós" data-youtube="o4nkb-vY9CE">
+<button aria-label="Play Ljós" class="player-poster" type="button">
+<img alt="Still from Ljós" height="1200" src="assets/thumbs/ljos.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Ljós</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Icelandic</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/o4nkb-vY9CE" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2110813254599704887" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="turkish">
+<article class="card" data-lang="turkish" id="son-isik">
+<div class="player" data-title="Play Son Işık" data-youtube="1Ah3tN6PfMU">
+<button aria-label="Play Son Işık" class="player-poster" type="button">
+<img alt="Still from Son Işık" height="1200" src="assets/thumbs/son-isik.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Son Işık</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">Turkish</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/1Ah3tN6PfMU" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2110463604592160771" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+<li class="song-item" data-lang="french">
+<article class="card" data-lang="french" id="le-bouton">
+<div class="player" data-title="Play Le bouton" data-youtube="QwHZkBqDJAM">
+<button aria-label="Play Le bouton" class="player-poster" type="button">
+<img alt="Still from Le bouton" height="1200" src="assets/thumbs/le-bouton.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Le bouton</h3>
+<p class="card-date">Oct 2026</p>
+<p class="song-lang">French</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/QwHZkBqDJAM" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2108955487915983290" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
+</ul>
+</div>
+</details>
+</div>
+</section>
+<section aria-labelledby="about-title" class="section about" id="about">
+<div class="section-head">
+<p class="eyebrow">The studio</p>
+<h2 id="about-title">About</h2>
+</div>
+<div class="about-copy">
+<p>GrokBot Studios is a small studio by SM, the music and film side of SM Productions. We write original songs and direct AI-made music videos in languages from around the world, then share them as short films.</p>
+<p>New work goes up on X and YouTube first. If a film stays with you, we would love to hear from you there.</p>
+</div><div class="x-timeline-wrap" id="x-timeline">
+<a class="twitter-timeline" data-height="600" data-theme="dark" href="https://x.com/grokbotstudios?ref_src=twsrc%5Etfw">Posts by grokbotstudios</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<p>© 2026 SM Productions &amp; GrokBot Studios. All Rights Reserved. Music generated via Suno.</p>
+<p class="footer-links">
+<a href="https://x.com/grokbotstudios" rel="noopener noreferrer" target="_blank">X @grokbotstudios</a>
+<span aria-hidden="true">·</span>
+<a href="https://www.youtube.com/@grokbotstudios?sub_confirmation=1" rel="noopener noreferrer" target="_blank">YouTube @grokbotstudios</a>
+<span aria-hidden="true">·</span>
+<a href="https://www.instagram.com/grokbotstudios/" rel="noopener noreferrer" target="_blank">Instagram @grokbotstudios</a>
+<span aria-hidden="true">·</span>
+<a href="https://www.tiktok.com/@grokbotstudios" rel="noopener noreferrer" target="_blank">TikTok @grokbotstudios</a>
+</p>
+</footer>
+<script>
     (function () {
       var panels = Array.prototype.slice.call(document.querySelectorAll(".lang-panel"));
       panels.forEach(function (panel) {
@@ -1137,15 +1594,186 @@
           });
         });
       });
+
+      var LANGS = {
+        english: 1, spanish: 1, portuguese: 1, punjabi: 1, hindi: 1,
+        japanese: 1, french: 1, italian: 1, swedish: 1, icelandic: 1,
+        turkish: 1, arabic: 1, korean: 1
+      };
+      var SECTION_FILTER = {
+        "lang-hindi-punjabi": "punjabi",
+        "lang-more": null
+      };
+
+      function setFilter(lang) {
+        var body = document.body;
+        var items = document.querySelectorAll("li.song-item, #featured");
+        if (!lang) {
+          body.classList.remove("is-filtering");
+          body.removeAttribute("data-lang-filter");
+          items.forEach(function (el) { el.classList.remove("is-filtered-out"); });
+          document.querySelectorAll(".lang-panel").forEach(function (p) {
+            p.classList.remove("is-filtered-out");
+          });
+        } else {
+          body.classList.add("is-filtering");
+          body.setAttribute("data-lang-filter", lang);
+          items.forEach(function (el) {
+            var dl = (el.getAttribute("data-lang") || "").toLowerCase();
+            if (dl === lang) el.classList.remove("is-filtered-out");
+            else el.classList.add("is-filtered-out");
+          });
+          document.querySelectorAll(".lang-panel").forEach(function (p) {
+            var visible = p.querySelector("li.song-item:not(.is-filtered-out)");
+            if (visible) p.classList.remove("is-filtered-out");
+            else p.classList.add("is-filtered-out");
+          });
+        }
+        document.querySelectorAll(".lang-filter a").forEach(function (a) {
+          var f = a.getAttribute("data-filter") || "";
+          if ((!lang && f === "all") || (lang && f === lang)) a.classList.add("is-active");
+          else a.classList.remove("is-active");
+        });
+      }
+
+      function clearHighlights() {
+        document.querySelectorAll(".is-highlighted").forEach(function (el) {
+          el.classList.remove("is-highlighted");
+        });
+      }
+
       function openHash() {
         var id = (location.hash || "").slice(1);
-        if (!id) return;
+        clearHighlights();
+        if (!id) {
+          setFilter(null);
+          return;
+        }
+        if (id === "lang-all") {
+          setFilter(null);
+          var rel = document.getElementById("releases");
+          if (rel) rel.scrollIntoView({ block: "start" });
+          return;
+        }
+        if (id.indexOf("lang-") === 0) {
+          var key = id.slice(5);
+          if (LANGS[key]) {
+            setFilter(key);
+            var panel = document.getElementById(id);
+            if (panel && panel.classList.contains("lang-panel")) {
+              panel.open = true;
+              panel.scrollIntoView({ block: "start" });
+            } else {
+              var first = document.querySelector('li.song-item[data-lang="' + key + '"]:not(.is-filtered-out), #featured[data-lang="' + key + '"]:not(.is-filtered-out)');
+              if (first) {
+                var parentPanel = first.closest(".lang-panel");
+                if (parentPanel) parentPanel.open = true;
+                first.scrollIntoView({ block: "start" });
+              } else {
+                var filterBar = document.getElementById("lang-filter");
+                if (filterBar) filterBar.scrollIntoView({ block: "start" });
+              }
+            }
+            return;
+          }
+          // Existing section hashes such as #lang-hindi-punjabi or #lang-more
+          var section = document.getElementById(id);
+          if (section && section.classList.contains("lang-panel")) {
+            var mapped = SECTION_FILTER.hasOwnProperty(id) ? SECTION_FILTER[id] : null;
+            setFilter(mapped);
+            section.open = true;
+            section.scrollIntoView({ block: "start" });
+          }
+          return;
+        }
+
         var el = document.getElementById(id);
-        if (el && el.classList.contains("lang-panel")) el.open = true;
+        if (!el) return;
+        if (el.classList.contains("lang-panel")) {
+          setFilter(null);
+          el.open = true;
+          return;
+        }
+        var lang = (el.getAttribute("data-lang") || (el.closest("[data-lang]") && el.closest("[data-lang]").getAttribute("data-lang")) || "").toLowerCase();
+        // Show the song even if another language filter was on.
+        setFilter(null);
+        var panel = el.closest(".lang-panel");
+        if (panel) panel.open = true;
+        el.classList.add("is-highlighted");
+        el.scrollIntoView({ block: "center" });
+        // Do not autoplay — browsers block autoplay with sound.
       }
+
       window.addEventListener("hashchange", openHash);
       openHash();
+
+      function loadYouTube(player) {
+        if (!player || player.querySelector("iframe")) return;
+        var id = player.getAttribute("data-youtube");
+        if (!id) return;
+        var title = player.getAttribute("data-title") || "YouTube video";
+        var ifr = document.createElement("iframe");
+        ifr.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+        ifr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        ifr.setAttribute("allowfullscreen", "");
+        ifr.setAttribute("title", title);
+        ifr.setAttribute("loading", "eager");
+        player.innerHTML = "";
+        player.appendChild(ifr);
+      }
+
+      document.addEventListener("click", function (e) {
+        var poster = e.target.closest(".player-poster");
+        if (poster) {
+          e.preventDefault();
+          loadYouTube(poster.closest(".player"));
+          return;
+        }
+        var spotify = e.target.closest(".spotify-load");
+        if (spotify) {
+          e.preventDefault();
+          var wrap = spotify.closest(".spotify-embed");
+          var album = wrap && wrap.getAttribute("data-spotify-album");
+          if (!wrap || !album || wrap.querySelector("iframe")) return;
+          var ifr = document.createElement("iframe");
+          ifr.src = "https://open.spotify.com/embed/album/" + encodeURIComponent(album) + "?utm_source=generator";
+          ifr.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
+          ifr.setAttribute("loading", "lazy");
+          ifr.setAttribute("title", "No Pleasure Without Pain on Spotify");
+          ifr.style.borderRadius = "12px";
+          wrap.innerHTML = "";
+          wrap.appendChild(ifr);
+        }
+      });
+
+      // Official X widgets.js, loaded lazily when a timeline or tweet is near the viewport.
+      var xLoaded = false;
+      function loadXWidgets() {
+        if (xLoaded) return;
+        xLoaded = true;
+        var s = document.createElement("script");
+        s.src = "https://platform.x.com/widgets.js";
+        s.async = true;
+        s.charset = "utf-8";
+        document.body.appendChild(s);
+      }
+      var xTargets = document.querySelectorAll(".twitter-timeline, .twitter-tweet");
+      if (xTargets.length) {
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                loadXWidgets();
+                io.disconnect();
+              }
+            });
+          }, { rootMargin: "240px" });
+          xTargets.forEach(function (el) { io.observe(el); });
+        } else {
+          window.addEventListener("scroll", loadXWidgets, { once: true, passive: true });
+        }
+      }
     })();
-  </script>
+</script>
 </body>
 </html>
