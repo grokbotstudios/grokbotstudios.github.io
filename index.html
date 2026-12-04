@@ -276,14 +276,12 @@
     }
 
     /* Filter: hide non-matching song cards (the wrapping li) and empty panels */
-    body.is-filtering #featured.is-filtered-out,
     body.is-filtering li.song-item.is-filtered-out,
     body.is-filtering .lang-panel.is-filtered-out {
       display: none;
     }
 
-    .card.is-highlighted,
-    .featured.is-highlighted {
+    .card.is-highlighted {
       outline: 2px solid var(--gold);
       outline-offset: 6px;
       border-radius: 0.85rem;
@@ -429,42 +427,7 @@
 <main id="top">
 <h1 class="visually-hidden">GrokBot Studios</h1>
 <section aria-labelledby="releases-title" class="section" id="releases">
-<div aria-labelledby="featured-title" class="featured" data-lang="italian" id="featured">
-<div class="featured-inner">
-<p class="eyebrow">Newest release</p>
-<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs">
-<button aria-label="Play Il Custode" class="player-poster" type="button">
-<img alt="Still from Il Custode" height="1200" src="assets/thumbs/il-custode.jpg" width="675"/>
-<span aria-hidden="true" class="play-overlay"></span>
-</button>
-</div>
-<div class="featured-copy">
-<h2 id="featured-title">Il Custode</h2>
-<p class="card-date">Dec 2026</p>
-<p class="song-lang">Italian</p>
-<div class="watch-links">
-<a href="https://www.youtube.com/watch?v=4l0yEHTFSGs" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
-<a href="https://x.com/grokbotstudios/status/2128264789793341464" rel="noopener noreferrer" target="_blank">Watch on X</a>
-</div>
-</div>
-</div>
-      <nav aria-label="Filter songs by language" class="lang-filter" id="lang-filter">
-<a class="is-active" data-filter="all" href="#lang-all">All</a>
-<a data-filter="english" href="#lang-english">English</a>
-<a data-filter="spanish" href="#lang-spanish">Spanish</a>
-<a data-filter="portuguese" href="#lang-portuguese">Portuguese</a>
-<a data-filter="punjabi" href="#lang-punjabi">Punjabi</a>
-<a data-filter="japanese" href="#lang-japanese">Japanese</a>
-<a data-filter="french" href="#lang-french">French</a>
-<a data-filter="italian" href="#lang-italian">Italian</a>
-<a data-filter="swedish" href="#lang-swedish">Swedish</a>
-<a data-filter="icelandic" href="#lang-icelandic">Icelandic</a>
-<a data-filter="turkish" href="#lang-turkish">Turkish</a>
-<a data-filter="arabic" href="#lang-arabic">Arabic</a>
-<a data-filter="korean" href="#lang-korean">Korean</a>
-</nav>
-</div>
-      <div class="release-group" id="new-releases">
+<div class="release-group" id="new-releases">
 <h2 class="group-title" id="releases-title">New releases</h2>
 <ul class="grid">
 <li class="song-item" data-lang="italian">
@@ -583,27 +546,21 @@
 </li>
 </ul>
 </div>
-<article class="album album-compact" id="album-npwp">
-<div class="album-art">
-<img alt="Cover of the album No Pleasure Without Pain" height="640" src="assets/thumbs/no-pleasure-without-pain.jpg" width="640"/>
-</div>
-<div class="album-copy">
-<p class="eyebrow">Album · 7 songs</p>
-<h3>No Pleasure Without Pain</h3>
-<p>Out now. A seven-song album from SM Productions, announced on X on November 13, 2026.</p>
-<div class="cta">
-<a class="btn btn-gold" href="https://x.com/grokbotstudios/status/2121367140552884653" rel="noopener noreferrer" target="_blank">Announcement on X</a>
-<a class="btn btn-ghost" href="https://open.spotify.com/album/01Ew2FERR7w04EOyijmoiS" rel="noopener noreferrer" target="_blank">Listen on Spotify</a>
-</div>
-<div class="album-embeds">
-<div class="spotify-embed" data-spotify-album="01Ew2FERR7w04EOyijmoiS">
-<button aria-label="Load the Spotify player for No Pleasure Without Pain" class="spotify-load" type="button">Play album on Spotify</button>
-</div>
-<div class="album-tweet">
-<blockquote class="twitter-tweet" data-theme="dark"><p dir="ltr" lang="en">We're conditioned to chase pleasure and run from pain. Yet the pleasure we seek is also the cause of our pain.<br/><br/>No Pleasure Without Pain, 7 songs, out now:<a href="https://t.co/Xio38NKOIS">https://t.co/Xio38NKOIS</a><br/><br/>Do you see a connection between pleasure and pain in your life?<br/>Please follow for more.</p>— S M (@grokbotstudios) <a href="https://x.com/grokbotstudios/status/2121367140552884653?ref_src=twsrc%5Etfw">November 13, 2026</a></blockquote>
-</div>
-</div></div>
-</article>
+<nav aria-label="Filter songs by language" class="lang-filter" id="lang-filter">
+<a class="is-active" data-filter="all" href="#lang-all">All</a>
+<a data-filter="english" href="#lang-english">English</a>
+<a data-filter="spanish" href="#lang-spanish">Spanish</a>
+<a data-filter="portuguese" href="#lang-portuguese">Portuguese</a>
+<a data-filter="punjabi" href="#lang-punjabi">Punjabi</a>
+<a data-filter="japanese" href="#lang-japanese">Japanese</a>
+<a data-filter="french" href="#lang-french">French</a>
+<a data-filter="italian" href="#lang-italian">Italian</a>
+<a data-filter="swedish" href="#lang-swedish">Swedish</a>
+<a data-filter="icelandic" href="#lang-icelandic">Icelandic</a>
+<a data-filter="turkish" href="#lang-turkish">Turkish</a>
+<a data-filter="arabic" href="#lang-arabic">Arabic</a>
+<a data-filter="korean" href="#lang-korean">Korean</a>
+</nav>
 <h2 class="group-title" id="browse-languages">Browse by language</h2>
 <div aria-label="Jump to a release group" class="lang-chips" role="navigation">
 <a href="#new-releases">New releases</a>
@@ -1624,6 +1581,27 @@
 </div>
 </details>
 </div>
+<article class="album album-compact" id="album-npwp">
+<div class="album-art">
+<img alt="Cover of the album No Pleasure Without Pain" height="640" src="assets/thumbs/no-pleasure-without-pain.jpg" width="640"/>
+</div>
+<div class="album-copy">
+<p class="eyebrow">Album · 7 songs</p>
+<h3>No Pleasure Without Pain</h3>
+<p>Out now. A seven-song album from SM Productions, announced on X on November 13, 2026.</p>
+<div class="cta">
+<a class="btn btn-gold" href="https://x.com/grokbotstudios/status/2121367140552884653" rel="noopener noreferrer" target="_blank">Announcement on X</a>
+<a class="btn btn-ghost" href="https://open.spotify.com/album/01Ew2FERR7w04EOyijmoiS" rel="noopener noreferrer" target="_blank">Listen on Spotify</a>
+</div>
+<div class="album-embeds">
+<div class="spotify-embed" data-spotify-album="01Ew2FERR7w04EOyijmoiS">
+<button aria-label="Load the Spotify player for No Pleasure Without Pain" class="spotify-load" type="button">Play album on Spotify</button>
+</div>
+<div class="album-tweet">
+<blockquote class="twitter-tweet" data-theme="dark"><p dir="ltr" lang="en">We're conditioned to chase pleasure and run from pain. Yet the pleasure we seek is also the cause of our pain.<br/><br/>No Pleasure Without Pain, 7 songs, out now:<a href="https://t.co/Xio38NKOIS">https://t.co/Xio38NKOIS</a><br/><br/>Do you see a connection between pleasure and pain in your life?<br/>Please follow for more.</p>— S M (@grokbotstudios) <a href="https://x.com/grokbotstudios/status/2121367140552884653?ref_src=twsrc%5Etfw">November 13, 2026</a></blockquote>
+</div>
+</div></div>
+</article>
 </section>
 <section aria-labelledby="about-title" class="section about" id="about">
 <div class="section-head">
@@ -1674,7 +1652,7 @@
 
       function setFilter(lang) {
         var body = document.body;
-        var items = document.querySelectorAll("li.song-item, #featured");
+        var items = document.querySelectorAll("li.song-item");
         if (!lang) {
           body.classList.remove("is-filtering");
           body.removeAttribute("data-lang-filter");
@@ -1731,7 +1709,7 @@
               panel.open = true;
               panel.scrollIntoView({ block: "start" });
             } else {
-              var first = document.querySelector('li.song-item[data-lang="' + key + '"]:not(.is-filtered-out), #featured[data-lang="' + key + '"]:not(.is-filtered-out)');
+              var first = document.querySelector('li.song-item[data-lang="' + key + '"]:not(.is-filtered-out)');
               if (first) {
                 var parentPanel = first.closest(".lang-panel");
                 if (parentPanel) parentPanel.open = true;
