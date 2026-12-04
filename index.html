@@ -337,6 +337,73 @@
     @media (min-width: 700px) {
       .featured-inner { max-width: 24rem; }
     }
+
+    /* Full-screen video overlay (tap-to-play, 2026-12-03) */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      background: #000;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      box-sizing: border-box;
+    }
+    .video-overlay-frame {
+      aspect-ratio: 9 / 16;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      /* Fit the viewport, keep 9:16 (all site videos are vertical). */
+      width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 9 / 16));
+      height: min(100%, calc(100vw * 16 / 9));
+    }
+    .video-overlay-frame.is-landscape {
+      aspect-ratio: 16 / 9;
+      width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) * 16 / 9));
+      height: min(100%, calc(100vw * 9 / 16));
+    }
+    .video-overlay-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+    .video-overlay-close {
+      position: absolute;
+      top: max(0.6rem, env(safe-area-inset-top, 0px));
+      right: max(0.6rem, env(safe-area-inset-right, 0px));
+      width: 3.5rem;
+      height: 3.5rem;
+      z-index: 10001;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .video-overlay-close:hover,
+    .video-overlay-close:focus-visible {
+      background: rgba(255, 255, 255, 0.32);
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+    body.overlay-open {
+      overflow: hidden;
+    }
 </style>
 </head>
 <body>
@@ -1707,26 +1774,148 @@
       window.addEventListener("hashchange", openHash);
       openHash();
 
-      function loadYouTube(player) {
-        if (!player || player.querySelector("iframe")) return;
+      var overlay = null;
+      var overlayOpen = false;
+      var overlayPushed = false;
+      var lockedScrollY = 0;
+
+      function lockScroll() {
+        lockedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.classList.add("overlay-open");
+        document.body.style.position = "fixed";
+        document.body.style.top = "-" + lockedScrollY + "px";
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.overflow = "hidden";
+        document.body.style.width = "100%";
+      }
+
+      function unlockScroll() {
+        document.body.classList.remove("overlay-open");
+        document.body.style.position = "";
+        document.body.style.top = "";
+        document.body.style.left = "";
+        document.body.style.right = "";
+        document.body.style.overflow = "";
+        document.body.style.width = "";
+        window.scrollTo(0, lockedScrollY);
+      }
+
+      function exitNativeFullscreen() {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen || document.webkitCancelFullScreen;
+        var fs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (exit && fs) {
+          try {
+            var p = exit.call(document);
+            if (p && p.catch) p.catch(function () {});
+          } catch (err) {}
+        }
+      }
+
+      function closeOverlay(fromPop) {
+        if (!overlayOpen) return;
+        overlayOpen = false;
+        exitNativeFullscreen();
+        if (overlay) {
+          var ifr = overlay.querySelector("iframe");
+          if (ifr) {
+            ifr.src = "about:blank";
+            ifr.remove();
+          }
+          overlay.remove();
+          overlay = null;
+        }
+        unlockScroll();
+        if (overlayPushed && !fromPop) {
+          overlayPushed = false;
+          history.back();
+        } else {
+          overlayPushed = false;
+        }
+      }
+
+      function openOverlay(player) {
+        if (!player) return;
         var id = player.getAttribute("data-youtube");
         if (!id) return;
         var title = player.getAttribute("data-title") || "YouTube video";
+        if (overlayOpen) closeOverlay(true);
+        overlay = document.createElement("div");
+        overlay.className = "video-overlay";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-label", title);
+
+        var closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "video-overlay-close";
+        closeBtn.setAttribute("aria-label", "Close video");
+        closeBtn.innerHTML = "&times;";
+        closeBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeOverlay(false);
+        });
+
+        var frame = document.createElement("div");
+        /* All songs on this site are vertical 9:16 videos. */
+        frame.className = "video-overlay-frame";
+
         var ifr = document.createElement("iframe");
-        ifr.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-        ifr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        ifr.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=0&fs=1&rel=0";
+        ifr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
         ifr.setAttribute("allowfullscreen", "");
         ifr.setAttribute("title", title);
-        ifr.setAttribute("loading", "eager");
-        player.innerHTML = "";
-        player.appendChild(ifr);
+
+        frame.appendChild(ifr);
+        overlay.appendChild(closeBtn);
+        overlay.appendChild(frame);
+        overlay.addEventListener("click", function (e) {
+          if (e.target === overlay) closeOverlay(false);
+        });
+        document.body.appendChild(overlay);
+        overlayOpen = true;
+        lockScroll();
+        history.pushState({ videoOverlay: true }, "", location.href);
+        overlayPushed = true;
+        closeBtn.focus();
+
+        var req = overlay.requestFullscreen || overlay.webkitRequestFullscreen || overlay.webkitRequestFullScreen;
+        if (req) {
+          try {
+            var p = req.call(overlay);
+            if (p && p.catch) p.catch(function () {});
+          } catch (err) {}
+        }
       }
+
+      function onFullscreenChange() {
+        var fs = document.fullscreenElement || document.webkitFullscreenElement;
+        if (!fs && overlayOpen) closeOverlay(false);
+      }
+      document.addEventListener("fullscreenchange", onFullscreenChange);
+      document.addEventListener("webkitfullscreenchange", onFullscreenChange);
+
+      window.addEventListener("popstate", function () {
+        if (overlayOpen) closeOverlay(true);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.key === "Escape" || e.key === "Esc") && overlayOpen) {
+          e.preventDefault();
+          closeOverlay(false);
+        }
+      });
+
+      window.addEventListener("hashchange", function () {
+        if (overlayOpen) closeOverlay(true);
+      });
 
       document.addEventListener("click", function (e) {
         var poster = e.target.closest(".player-poster");
         if (poster) {
           e.preventDefault();
-          loadYouTube(poster.closest(".player"));
+          openOverlay(poster.closest(".player"));
           return;
         }
         var spotify = e.target.closest(".spotify-load");
