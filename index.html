@@ -648,6 +648,25 @@
 <div class="release-group" id="new-releases">
 <h2 class="group-title" id="releases-title">New releases</h2>
 <ul class="grid">
+<li class="song-item" data-lang="hindi">
+<article class="card" data-lang="hindi" id="saari-raat-nachna">
+<div class="player" data-title="Play Saari Raat Nachna" data-youtube="EVo6I3qOlL0">
+<button aria-label="Play Saari Raat Nachna" class="player-poster" type="button">
+<img alt="Still from Saari Raat Nachna" height="1200" src="assets/thumbs/saari-raat-nachna.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Saari Raat Nachna</h3>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Hindi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/EVo6I3qOlL0" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2129331796370231598" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
 <li class="song-item" data-lang="english">
 <article class="card" data-lang="english" id="berserker-mode">
 <div class="player" data-title="Play Berserker Mode" data-youtube="579poesdsL8">
@@ -683,25 +702,6 @@
 <div class="watch-links">
 <a href="https://www.youtube.com/watch?v=72q_aB4Q7iE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
 <a href="https://x.com/grokbotstudios/status/2128587859003052252" target="_blank" rel="noopener noreferrer">Watch on X</a>
-</div>
-</article>
-</li>
-<li class="song-item" data-lang="italian">
-<article class="card" data-lang="italian" id="il-custode" data-shape="wide">
-<div class="player" data-title="Play Il Custode" data-youtube="4l0yEHTFSGs" data-shape="wide">
-<button aria-label="Play Il Custode" class="player-poster" type="button">
-<img alt="Still from Il Custode" height="1200" src="assets/thumbs/il-custode.jpg" width="675"/>
-<span aria-hidden="true" class="play-overlay"></span>
-</button>
-</div>
-<div class="card-caption">
-<h3>Il Custode</h3>
-<p class="card-date">Dec 2026</p>
-<p class="song-lang">Italian</p>
-</div>
-<div class="watch-links">
-<a href="https://www.youtube.com/watch?v=4l0yEHTFSGs" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
-<a href="https://x.com/grokbotstudios/status/2128264789793341464" rel="noopener noreferrer" target="_blank">Watch on X</a>
 </div>
 </article>
 </li>
@@ -769,6 +769,7 @@
 <a data-filter="english" href="#lang-english">English</a>
 <a data-filter="spanish" href="#lang-spanish">Spanish</a>
 <a data-filter="portuguese" href="#lang-portuguese">Portuguese</a>
+<a data-filter="hindi" href="#lang-hindi">Hindi</a>
 <a data-filter="punjabi" href="#lang-punjabi">Punjabi</a>
 <a data-filter="japanese" href="#lang-japanese">Japanese</a>
 <a data-filter="french" href="#lang-french">French</a>
@@ -1253,13 +1254,13 @@
 </div>
 </details>
 <details class="lang-panel" id="lang-hindi-punjabi">
-<summary aria-label="Hindi / Punjabi, 6 songs. Play / See songs" class="lang-card">
+<summary aria-label="Hindi / Punjabi, 7 songs. Play / See songs" class="lang-card">
 <span class="lang-card-thumb">
 <img alt="" height="1200" src="assets/thumbs/barfan-ch-bhangra.jpg" width="675"/>
 </span>
 <span class="lang-card-copy">
 <h3 class="lang-card-name">Hindi / Punjabi</h3>
-<span class="lang-card-count">6 songs</span>
+<span class="lang-card-count">7 songs</span>
 </span>
 <span class="lang-card-cta">
 <span class="cta-closed">Play / See songs</span>
@@ -1280,6 +1281,25 @@
 </div>
 </div>
 <ul class="grid">
+<li class="song-item" data-lang="hindi">
+<article class="card" data-lang="hindi" id="saari-raat-nachna-in-hindi-punjabi">
+<div class="player" data-title="Play Saari Raat Nachna" data-youtube="EVo6I3qOlL0">
+<button aria-label="Play Saari Raat Nachna" class="player-poster" type="button">
+<img alt="Still from Saari Raat Nachna" height="1200" src="assets/thumbs/saari-raat-nachna.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Saari Raat Nachna</h3>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Hindi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/EVo6I3qOlL0" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2129331796370231598" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
 <li class="song-item" data-lang="punjabi">
 <article class="card" data-lang="punjabi" id="barfan-ch-bhangra-in-hindi-punjabi">
 <div class="player" data-title="Play Barfan 'Ch Bhangra" data-youtube="494nEEbcW1s">
@@ -2067,14 +2087,15 @@
         turkish: 1, arabic: 1, korean: 1
       };
       var SECTION_FILTER = {
-        "lang-hindi-punjabi": "punjabi",
+        "lang-hindi-punjabi": ["hindi", "punjabi"],
         "lang-more": null
       };
 
       function setFilter(lang) {
         var body = document.body;
         var items = document.querySelectorAll("li.song-item");
-        if (!lang) {
+        var langs = !lang ? null : (Array.isArray(lang) ? lang : [lang]);
+        if (!langs) {
           body.classList.remove("is-filtering");
           body.removeAttribute("data-lang-filter");
           items.forEach(function (el) { el.classList.remove("is-filtered-out"); });
@@ -2083,10 +2104,10 @@
           });
         } else {
           body.classList.add("is-filtering");
-          body.setAttribute("data-lang-filter", lang);
+          body.setAttribute("data-lang-filter", langs.join(","));
           items.forEach(function (el) {
             var dl = (el.getAttribute("data-lang") || "").toLowerCase();
-            if (dl === lang) el.classList.remove("is-filtered-out");
+            if (langs.indexOf(dl) !== -1) el.classList.remove("is-filtered-out");
             else el.classList.add("is-filtered-out");
           });
           document.querySelectorAll(".lang-panel").forEach(function (p) {
@@ -2097,7 +2118,7 @@
         }
         document.querySelectorAll(".lang-filter a").forEach(function (a) {
           var f = a.getAttribute("data-filter") || "";
-          if ((!lang && f === "all") || (lang && f === lang)) a.classList.add("is-active");
+          if ((!langs && f === "all") || (langs && langs.length === 1 && f === langs[0])) a.classList.add("is-active");
           else a.classList.remove("is-active");
         });
       }
