@@ -18,6 +18,12 @@
 <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="assets/favicon.ico" rel="icon" sizes="any"/>
 <link href="assets/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="site.webmanifest" rel="manifest"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="GrokBot Studios" name="apple-mobile-web-app-title"/>
+<script async="" defer="" src="https://www.google.com/recaptcha/api.js"></script>
 <meta content="website" property="og:type"/>
 <meta content="GrokBot Studios" property="og:site_name"/>
 <meta content="https://grokbotstudios.com/" property="og:url"/>
@@ -434,6 +440,144 @@
     }
     body.overlay-open {
       overflow: hidden;
+    }
+
+    /* New-releases signup + Add to Home Screen */
+    .signup {
+      padding-top: 1.5rem;
+      padding-bottom: 3.2rem;
+      scroll-margin-top: calc(var(--header-h) + 0.8rem);
+    }
+    .signup-box {
+      width: min(100%, 38rem);
+      margin: 0 auto;
+      padding: 1.45rem 1.25rem 1.35rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      box-shadow: none;
+      text-align: left;
+    }
+    .signup-box .eyebrow {
+      margin: 0 0 0.35rem;
+    }
+    .signup-box h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      font-weight: 500;
+      margin: 0 0 0.55rem;
+      color: var(--ink);
+    }
+    .signup-lead {
+      margin: 0 0 1.1rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    .signup-form {
+      display: grid;
+      gap: 0.7rem;
+    }
+    .signup-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .signup-field label {
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .signup-field input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 0.55rem;
+      background: #09080b;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px; /* prevent iOS Safari zoom on focus */
+      line-height: 1.3;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .signup-field input::placeholder {
+      color: #7d7468;
+    }
+    .signup-field input:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+      border-color: var(--gold);
+    }
+    .signup-form .btn {
+      width: 100%;
+      margin-top: 0.2rem;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .signup-recaptcha {
+      min-height: 78px;
+      overflow: hidden;
+    }
+    @media (max-width: 420px) {
+      .signup-recaptcha .g-recaptcha {
+        transform: scale(0.92);
+        -webkit-transform: scale(0.92);
+        transform-origin: 0 0;
+        -webkit-transform-origin: 0 0;
+      }
+    }
+    .signup-privacy {
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .signup-home {
+      margin: 0.7rem 0 0;
+      color: #8f877b;
+      font-size: 0.76rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .signup-status {
+      margin: 0.7rem 0 0;
+      color: var(--gold-soft);
+      font-size: 0.88rem;
+    }
+    .signup-status[data-kind="error"] {
+      color: #e8b4a3;
+    }
+    @media (min-width: 700px) {
+      .signup-box {
+        padding: 1.6rem 1.55rem 1.45rem;
+      }
+      .signup-form {
+        grid-template-columns: 1fr 1.2fr;
+        align-items: end;
+        gap: 0.7rem 0.8rem;
+      }
+      .signup-field label {
+        white-space: nowrap;
+      }
+      .signup-recaptcha {
+        grid-column: 1 / -1;
+      }
+      .signup-form .btn {
+        grid-column: 1 / -1;
+        width: auto;
+        justify-self: start;
+        min-width: 10.5rem;
+        margin-top: 0.15rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        white-space: nowrap;
+      }
     }
 </style>
 </head>
@@ -1833,6 +1977,39 @@
 <a class="twitter-timeline" data-height="600" data-theme="dark" href="https://x.com/grokbotstudios?ref_src=twsrc%5Etfw">Posts by grokbotstudios</a>
 </div>
 </section>
+<section aria-labelledby="signup-title" class="section signup" id="signup">
+<!--
+  MailerLite embedded form "grokbotstudios.com new releases"
+  Account 2849094, form 206048432179119355, public slug vKdZQZ.
+  Custom-styled box posts to the official JSONP/subscribe endpoint so
+  double opt-in and reCAPTCHA stay intact. Do not also load the
+  universal.js ml-embedded div here (that would render a second form).
+-->
+<div class="signup-box">
+<p class="eyebrow">Once a month</p>
+<h2 id="signup-title">Get new releases</h2>
+<p class="signup-lead">New songs, once a month. No spam.</p>
+<form action="https://assets.mailerlite.com/jsonp/2849094/forms/206048432179119355/subscribe" class="signup-form" id="signup-form" method="post" novalidate="">
+<div class="signup-field">
+<label for="signup-name">Name or initials <span style="opacity:.7">(optional)</span></label>
+<input autocomplete="given-name" id="signup-name" maxlength="80" name="fields[name]" placeholder="Alex, or A.K." type="text"/>
+</div>
+<div class="signup-field">
+<label for="signup-email">Email</label>
+<input autocomplete="email" id="signup-email" inputmode="email" name="fields[email]" placeholder="you@email.com" required="" spellcheck="false" type="email"/>
+</div>
+<div class="signup-recaptcha">
+<div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD" data-theme="dark"></div>
+</div>
+<input name="ml-submit" type="hidden" value="1"/>
+<input name="anticsrf" type="hidden" value="true"/>
+<button class="btn btn-gold" type="submit">Subscribe</button>
+</form>
+<p class="signup-privacy">We'll never sell or share your information. Unsubscribe anytime.</p>
+<p class="signup-home">On iPhone, tap Share, then Add to Home Screen to keep the studio handy.</p>
+<p aria-live="polite" class="signup-status" hidden="" id="signup-status"></p>
+</div>
+</section>
 </main>
 <footer class="site-footer">
 <p>© 2026 SM Productions &amp; GrokBot Studios. All Rights Reserved. Music generated via Suno.</p>
@@ -1845,6 +2022,7 @@
 <span aria-hidden="true">·</span>
 <a href="https://www.tiktok.com/@grokbotstudios" rel="noopener noreferrer" target="_blank">TikTok @grokbotstudios</a>
 </p>
+<p class="footer-links"><a href="#signup">New releases by email</a></p>
 </footer>
 <script>
     (function () {
@@ -2176,5 +2354,88 @@
       }
     })();
 </script>
+<script>
+    (function () {
+
+      // New-releases signup: custom-styled box → official MailerLite subscribe endpoint.
+      (function () {
+        var form = document.getElementById("signup-form");
+        if (!form) return;
+        var status = document.getElementById("signup-status");
+        var subscribeUrl = "https://assets.mailerlite.com/jsonp/2849094/forms/206048432179119355/subscribe";
+        function showStatus(msg, kind) {
+          if (!status) return;
+          status.hidden = false;
+          status.textContent = msg;
+          if (kind) status.setAttribute("data-kind", kind);
+          else status.removeAttribute("data-kind");
+        }
+        function resetCaptcha() {
+          try {
+            if (window.grecaptcha && typeof window.grecaptcha.reset === "function") {
+              window.grecaptcha.reset();
+            }
+          } catch (err) {}
+        }
+        function captchaToken() {
+          try {
+            if (window.grecaptcha && typeof window.grecaptcha.getResponse === "function") {
+              return window.grecaptcha.getResponse() || "";
+            }
+          } catch (err) {}
+          return "";
+        }
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = (form.querySelector('[name="fields[email]"]') || {}).value || "";
+          email = email.trim();
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showStatus("Please enter a valid email address.", "error");
+            var emailEl = form.querySelector("#signup-email");
+            if (emailEl) emailEl.focus();
+            return;
+          }
+          var token = captchaToken();
+          if (!token) {
+            showStatus("Please tick the box to confirm you're not a robot.", "error");
+            return;
+          }
+          var body = new URLSearchParams(new FormData(form));
+          if (!body.get("g-recaptcha-response")) {
+            body.set("g-recaptcha-response", token);
+          }
+          showStatus("Sending…");
+          fetch(subscribeUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: body.toString()
+          }).then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data || {} };
+            }, function () {
+              return { ok: false, data: {} };
+            });
+          }).then(function (result) {
+            var data = result.data || {};
+            if (result.ok && data.success) {
+              showStatus("Check your email to confirm.");
+              form.reset();
+              resetCaptcha();
+              return;
+            }
+            var msg = data.message;
+            if (!msg && data.errors && data.errors.fields && data.errors.fields.email) {
+              msg = data.errors.fields.email[0];
+            }
+            showStatus(msg || "Something went wrong. Please try again in a moment.", "error");
+            resetCaptcha();
+          }).catch(function () {
+            showStatus("Something went wrong. Please try again in a moment.", "error");
+            resetCaptcha();
+          });
+        });
+      })();
+    })();
+  </script>
 </body>
 </html>
