@@ -112,10 +112,11 @@
     #releases {
       padding-top: 2.2rem;
     }
-    /* Desktop only (900px+). Mobile/tablet below this stay exactly as live. */
+    /* New releases holds up to 10 songs. Phone stays 2-col, tablet 3-col.
+       Desktop 900px+: 4 columns (7 is 4+3, 8 is 4+4). At 1100px+, 9–10 songs use 5 columns. */
     @media (min-width: 900px) {
       #new-releases .grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .lang-list {
         display: grid;
@@ -123,6 +124,11 @@
       }
       .lang-panel[open] {
         grid-column: 1 / -1;
+      }
+    }
+    @media (min-width: 1100px) {
+      #new-releases .grid:has(> :nth-child(9)) {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
   
@@ -653,6 +659,25 @@
 <div class="release-group" id="new-releases">
 <h2 class="group-title" id="releases-title">New releases</h2>
 <ul class="grid">
+<li class="song-item" data-lang="hindi">
+<article class="card" data-lang="hindi" id="main-hoon-cockroach">
+<div class="player" data-title="Play Main Hoon Cockroach" data-youtube="QiT9zGzF3BE">
+<button aria-label="Play Main Hoon Cockroach" class="player-poster" type="button">
+<img alt="Still from Main Hoon Cockroach" height="1200" src="assets/thumbs/main-hoon-cockroach.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Main Hoon Cockroach</h3>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Hindi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/QiT9zGzF3BE" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2129622866178211915" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
 <li class="song-item" data-lang="hindi">
 <article class="card" data-lang="hindi" id="saari-raat-nachna">
 <div class="player" data-title="Play Saari Raat Nachna" data-youtube="EVo6I3qOlL0" data-video="assets/videos/saari-raat-nachna.mp4">
@@ -1259,13 +1284,13 @@
 </div>
 </details>
 <details class="lang-panel" id="lang-hindi-punjabi">
-<summary aria-label="Hindi / Punjabi, 7 songs. Play / See songs" class="lang-card">
+<summary aria-label="Hindi / Punjabi, 8 songs. Play / See songs" class="lang-card">
 <span class="lang-card-thumb">
 <img alt="" height="1200" src="assets/thumbs/barfan-ch-bhangra.jpg" width="675"/>
 </span>
 <span class="lang-card-copy">
 <h3 class="lang-card-name">Hindi / Punjabi</h3>
-<span class="lang-card-count">7 songs</span>
+<span class="lang-card-count">8 songs</span>
 </span>
 <span class="lang-card-cta">
 <span class="cta-closed">Play / See songs</span>
@@ -1286,6 +1311,25 @@
 </div>
 </div>
 <ul class="grid">
+<li class="song-item" data-lang="hindi">
+<article class="card" data-lang="hindi" id="main-hoon-cockroach-in-hindi-punjabi">
+<div class="player" data-title="Play Main Hoon Cockroach" data-youtube="QiT9zGzF3BE">
+<button aria-label="Play Main Hoon Cockroach" class="player-poster" type="button">
+<img alt="Still from Main Hoon Cockroach" height="1200" src="assets/thumbs/main-hoon-cockroach.jpg" width="675"/>
+<span aria-hidden="true" class="play-overlay"></span>
+</button>
+</div>
+<div class="card-caption">
+<h3>Main Hoon Cockroach</h3>
+<p class="card-date">Dec 2026</p>
+<p class="song-lang">Hindi</p>
+</div>
+<div class="watch-links">
+<a href="https://www.youtube.com/shorts/QiT9zGzF3BE" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://x.com/grokbotstudios/status/2129622866178211915" rel="noopener noreferrer" target="_blank">Watch on X</a>
+</div>
+</article>
+</li>
 <li class="song-item" data-lang="hindi">
 <article class="card" data-lang="hindi" id="saari-raat-nachna-in-hindi-punjabi">
 <div class="player" data-title="Play Saari Raat Nachna" data-youtube="EVo6I3qOlL0" data-video="assets/videos/saari-raat-nachna.mp4">
