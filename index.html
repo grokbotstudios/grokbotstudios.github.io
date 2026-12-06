@@ -411,12 +411,17 @@
       width: min(96vw, calc(90vh * 16 / 9), calc(90dvh * 16 / 9));
       height: auto;
     }
-    .video-overlay-frame iframe {
+    .video-overlay-frame {
+      position: relative;
+    }
+    .video-overlay-frame iframe,
+    .video-overlay-frame video {
       display: block;
       width: 100%;
       height: 100%;
       border: 0;
       background: #000;
+      object-fit: contain;
     }
     .video-overlay-close {
       position: absolute;
@@ -650,7 +655,7 @@
 <ul class="grid">
 <li class="song-item" data-lang="hindi">
 <article class="card" data-lang="hindi" id="saari-raat-nachna">
-<div class="player" data-title="Play Saari Raat Nachna" data-youtube="EVo6I3qOlL0">
+<div class="player" data-title="Play Saari Raat Nachna" data-youtube="EVo6I3qOlL0" data-video="assets/videos/saari-raat-nachna.mp4">
 <button aria-label="Play Saari Raat Nachna" class="player-poster" type="button">
 <img alt="Still from Saari Raat Nachna" height="1200" src="assets/thumbs/saari-raat-nachna.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1176,7 +1181,7 @@
 </li>
 <li class="song-item" data-lang="spanish">
 <article class="card" data-lang="spanish" id="humo-y-ron">
-<div class="player" data-title="Play Humo y Ron" data-youtube="3BoWdR-uDrY">
+<div class="player" data-title="Play Humo y Ron" data-youtube="3BoWdR-uDrY" data-video="assets/videos/humo-y-ron.mp4" data-shape="wide">
 <button aria-label="Play Humo y Ron" class="player-poster" type="button">
 <img alt="Still from Humo y Ron" height="1200" src="assets/thumbs/humo-y-ron.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1283,7 +1288,7 @@
 <ul class="grid">
 <li class="song-item" data-lang="hindi">
 <article class="card" data-lang="hindi" id="saari-raat-nachna-in-hindi-punjabi">
-<div class="player" data-title="Play Saari Raat Nachna" data-youtube="EVo6I3qOlL0">
+<div class="player" data-title="Play Saari Raat Nachna" data-youtube="EVo6I3qOlL0" data-video="assets/videos/saari-raat-nachna.mp4">
 <button aria-label="Play Saari Raat Nachna" class="player-poster" type="button">
 <img alt="Still from Saari Raat Nachna" height="1200" src="assets/thumbs/saari-raat-nachna.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -2242,6 +2247,13 @@
             ifr.src = "about:blank";
             ifr.remove();
           }
+          var vid = overlay.querySelector("video");
+          if (vid) {
+            vid.pause();
+            vid.removeAttribute("src");
+            vid.load();
+            vid.remove();
+          }
           overlay.remove();
           overlay = null;
         }
@@ -2265,8 +2277,9 @@
         if (!player) return;
         var id = player.getAttribute("data-youtube");
         var playlist = player.getAttribute("data-playlist");
-        if (!id && !playlist) return;
-        var title = player.getAttribute("data-title") || "YouTube video";
+        var videoUrl = player.getAttribute("data-video");
+        if (!videoUrl && !id && !playlist) return;
+        var title = player.getAttribute("data-title") || "Video";
         var shape = player.getAttribute("data-shape");
         if (!shape && id && WIDE_IDS[id]) shape = "wide";
         if (!shape && playlist) shape = "wide";
@@ -2291,19 +2304,36 @@
         var frame = document.createElement("div");
         frame.className = "video-overlay-frame " + (shape === "wide" ? "is-wide" : "is-portrait");
 
-        var ifr = document.createElement("iframe");
-        var src;
-        if (playlist) {
-          src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(playlist) + "&autoplay=1&playsinline=1&fs=1&rel=0";
+        if (videoUrl) {
+          var vid = document.createElement("video");
+          vid.src = videoUrl;
+          vid.setAttribute("controls", "");
+          vid.setAttribute("playsinline", "");
+          vid.setAttribute("webkit-playsinline", "");
+          vid.setAttribute("autoplay", "");
+          vid.setAttribute("preload", "auto");
+          vid.setAttribute("controlslist", "nodownload");
+          vid.setAttribute("title", title);
+          vid.playsInline = true;
+          vid.autoplay = true;
+          vid.controls = true;
+          frame.appendChild(vid);
+          var playPromise = vid.play();
+          if (playPromise && playPromise.catch) playPromise.catch(function () {});
         } else {
-          src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&fs=1&rel=0";
+          var ifr = document.createElement("iframe");
+          var src;
+          if (playlist) {
+            src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(playlist) + "&autoplay=1&playsinline=1&fs=1&rel=0";
+          } else {
+            src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&fs=1&rel=0";
+          }
+          ifr.src = src;
+          ifr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
+          ifr.setAttribute("allowfullscreen", "");
+          ifr.setAttribute("title", title);
+          frame.appendChild(ifr);
         }
-        ifr.src = src;
-        ifr.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
-        ifr.setAttribute("allowfullscreen", "");
-        ifr.setAttribute("title", title);
-
-        frame.appendChild(ifr);
         overlay.appendChild(closeBtn);
         overlay.appendChild(frame);
         overlay.addEventListener("click", function (e) {
