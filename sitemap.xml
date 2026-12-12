@@ -2,10 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://grokbotstudios.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://grokbotstudios.com/documentaries.html</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://grokbotstudios.com/songs/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://grokbotstudios.com/songs/english/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://grokbotstudios.com/songs/spanish/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://grokbotstudios.com/songs/hindi-punjabi/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://grokbotstudios.com/songs/arabic/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://grokbotstudios.com/songs/portuguese/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://grokbotstudios.com/songs/japanese/</loc>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://grokbotstudios.com/songs/more-languages/</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>
