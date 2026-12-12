@@ -1008,17 +1008,6 @@
 <a href="../../songs/japanese/">Japanese</a>
 <a aria-current="page" href="../../songs/more-languages/">More languages</a>
 </div>
-<nav aria-label="Filter songs by language" class="lang-filter" id="lang-filter">
-<a class="is-active" data-filter="all" href="#lang-all">All</a>
-<a data-filter="greek" href="#lang-greek">Greek</a>
-<a data-filter="yoruba" href="#lang-yoruba">Yoruba</a>
-<a data-filter="italian" href="#lang-italian">Italian</a>
-<a data-filter="korean" href="#lang-korean">Korean</a>
-<a data-filter="swedish" href="#lang-swedish">Swedish</a>
-<a data-filter="icelandic" href="#lang-icelandic">Icelandic</a>
-<a data-filter="turkish" href="#lang-turkish">Turkish</a>
-<a data-filter="french" href="#lang-french">French</a>
-</nav>
 <div class="lang-songs">
 <div class="lang-playlist-row">
 <div class="lang-playlist" data-lang="french">
@@ -1311,6 +1300,7 @@
       };
 
       function setFilter(lang) {
+        lang = null; // filters removed: always show every song
         var body = document.body;
         var items = document.querySelectorAll("li.song-item");
         var langs = !lang ? null : (Array.isArray(lang) ? lang : [lang]);
