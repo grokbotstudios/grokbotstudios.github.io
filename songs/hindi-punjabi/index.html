@@ -1238,6 +1238,7 @@
       };
 
       function setFilter(lang) {
+        lang = null; // filters removed: always show every song
         var body = document.body;
         var items = document.querySelectorAll("li.song-item");
         var langs = !lang ? null : (Array.isArray(lang) ? lang : [lang]);
