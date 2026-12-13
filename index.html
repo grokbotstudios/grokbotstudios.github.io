@@ -27,7 +27,17 @@
       if (m && M["lang-" + m[1].toLowerCase()]) return M["lang-" + m[1].toLowerCase()];
       return null;
     }
-    function go() { var t = target(); if (t) location.replace(t); }
+    function go() {
+      var t = target();
+      if (!t) return;
+      var q = location.search || "";
+      if (q) {
+        // Keep ?utm_*, fbclid, twclid and other query parameters so the visit keeps its source.
+        var i = t.indexOf("#");
+        t = i < 0 ? t + q : t.slice(0, i) + q + t.slice(i);
+      }
+      location.replace(t);
+    }
     go();
     window.addEventListener("hashchange", go);
   })();
