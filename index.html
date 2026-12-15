@@ -142,10 +142,11 @@
             "video": {
               "@type": "VideoObject",
               "name": "Forget Me Slowly",
-              "contentUrl": "https://grokbotstudios.com/assets/videos/forget-me-slowly.mp4",
+              "url": "https://www.youtube.com/watch?v=-codHRUoAys",
               "thumbnailUrl": "https://grokbotstudios.com/assets/thumbs/forget-me-slowly.jpg"
             },
             "sameAs": [
+              "https://www.youtube.com/watch?v=-codHRUoAys",
               "https://x.com/grokbotstudios/status/2132452394793357409"
             ]
           }
@@ -219,10 +220,11 @@
             "video": {
               "@type": "VideoObject",
               "name": "El Último Bolero",
-              "contentUrl": "https://grokbotstudios.com/assets/videos/el-ultimo-bolero.mp4",
+              "url": "https://www.youtube.com/watch?v=0wNP-YpcFD0",
               "thumbnailUrl": "https://grokbotstudios.com/assets/thumbs/el-ultimo-bolero.jpg"
             },
             "sameAs": [
+              "https://www.youtube.com/watch?v=0wNP-YpcFD0",
               "https://www.youtube.com/shorts/gvDSGI9nqSc",
               "https://x.com/grokbotstudios/status/2130832292155425101"
             ]
@@ -764,6 +766,11 @@
     .x-timeline-wrap .twitter-timeline {
       color: var(--gold-soft);
     }
+    .x-timeline-wrap .twitter-tweet { margin: 0.8rem 0 1.2rem; }
+    .x-timeline-wrap blockquote.twitter-tweet { border-left: 2px solid var(--gold-soft); padding: 0.4rem 0 0.4rem 0.9rem; color: inherit; }
+    .x-timeline-wrap blockquote.twitter-tweet a, .x-latest-more a { color: var(--gold-soft); }
+    .x-latest-more { margin-top: 0.6rem; }
+    .x-latest-list { max-height: 640px; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; scrollbar-width: thin; scrollbar-color: var(--gold-soft) transparent; }
 
     @media (min-width: 700px) {
       .featured-inner { max-width: 24rem; }
@@ -1057,7 +1064,7 @@
 <ul class="grid">
 <li class="song-item" data-lang="english">
 <article class="card" data-lang="english" id="forget-me-slowly" data-shape="wide">
-<div class="player" data-title="Play Forget Me Slowly" data-video="assets/videos/forget-me-slowly.mp4" data-shape="wide">
+<div class="player" data-title="Play Forget Me Slowly" data-youtube="-codHRUoAys" data-shape="wide">
 <button aria-label="Play Forget Me Slowly" class="player-poster" type="button">
 <img alt="Still from Forget Me Slowly" height="1200" src="assets/thumbs/forget-me-slowly.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1069,6 +1076,7 @@
 <p class="song-lang">English</p>
 </div>
 <div class="watch-links">
+<a href="https://www.youtube.com/watch?v=-codHRUoAys" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
 <a href="https://x.com/grokbotstudios/status/2132452394793357409" rel="noopener noreferrer" target="_blank">Watch on X</a>
 </div>
 </article>
@@ -1112,8 +1120,8 @@
 </article>
 </li>
 <li class="song-item" data-lang="spanish">
-<article class="card" data-lang="spanish" id="el-ultimo-bolero">
-<div class="player" data-title="Play El Último Bolero" data-video="assets/videos/el-ultimo-bolero.mp4" data-shape="wide">
+<article class="card" data-lang="spanish" id="el-ultimo-bolero" data-shape="wide">
+<div class="player" data-title="Play El Último Bolero" data-youtube="0wNP-YpcFD0" data-shape="wide">
 <button aria-label="Play El Último Bolero" class="player-poster" type="button">
 <img alt="Still from El Último Bolero" height="1200" src="assets/thumbs/el-ultimo-bolero.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1125,7 +1133,7 @@
 <p class="song-lang">Spanish</p>
 </div>
 <div class="watch-links">
-<a href="https://www.youtube.com/shorts/gvDSGI9nqSc" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://www.youtube.com/watch?v=0wNP-YpcFD0" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
 <a href="https://x.com/grokbotstudios/status/2130832292155425101" rel="noopener noreferrer" target="_blank">Watch on X</a>
 </div>
 </article>
@@ -1382,7 +1390,17 @@
 <p>GrokBot Studios is a small studio by SM, the music and film side of SM Productions. We write original songs and direct AI-made music videos in languages from around the world, then share them as short films.</p>
 <p>New work goes up on X and YouTube first. If a film stays with you, we would love to hear from you there.</p>
 </div><div class="x-timeline-wrap" id="x-timeline">
-<a class="twitter-timeline" data-height="600" data-theme="dark" href="https://x.com/grokbotstudios?ref_src=twsrc%5Etfw">Posts by grokbotstudios</a>
+<!-- 2026-12-15: the official Embedded Timeline (a.twitter-timeline) renders blank for signed-out visitors:
+     its iframe from syndication.twitter.com/srv/timeline-profile gets HTTP 429 and stays 0px tall.
+     Single embedded posts still render signed out, so this shows the latest real posts instead.
+     Refresh these post IDs when new posts go up. -->
+<p class="eyebrow x-latest-title">Latest on X</p>
+<div class="x-latest-list">
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">Love is a complex phenomena. He cannot forget her.  One little swipe and you&#x27;re gone, but thirty seconds of silence is all I last.<br/>I Should Delete You, an original English song by SM. <a href="https://t.co/p5azcgkQJM">https://t.co/p5azcgkQJM</a></p>&mdash; SM (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2132813164974883146?ref_src=twsrc%5Etfw">Dec 15, 2026</a></blockquote>
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">She Remembers Every Day He Forgets. Clive Wearing lost the ability to make new memories in 1985. His wife Deborah remembers every day he forgets. Three Minutes to Blow Your Mind · Ep. 3 <a href="https://t.co/3G0MCVfREF">https://t.co/3G0MCVfREF</a></p>&mdash; SM (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2132614429560959334?ref_src=twsrc%5Etfw">Dec 14, 2026</a></blockquote>
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">Original song by SM<br/>Everyone wants to be remembered!! Yet everyone is forgotten with time.<br/>One yellow mitten, out of place, in hallways made of yesterday. If you forget me, forget me slowly. Forget Me Slowly, a surreal deep house song.<br/><br/>Full songs at <a href="https://t.co/K1VpIN73rg">https://t.co/K1VpIN73rg</a><br/>Made with Grok Imagine @imagine @grok</p>&mdash; SM (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2132452394793357409?ref_src=twsrc%5Etfw">Dec 14, 2026</a></blockquote>
+</div>
+<p class="x-latest-more"><a href="https://x.com/grokbotstudios" rel="noopener noreferrer" target="_blank">See all posts by @grokbotstudios on X</a></p>
 </div>
 </section>
 <section aria-labelledby="signup-title" class="section signup" id="signup">
@@ -1778,7 +1796,7 @@
         if (xLoaded) return;
         xLoaded = true;
         var s = document.createElement("script");
-        s.src = "https://platform.x.com/widgets.js";
+        s.src = "https://platform.twitter.com/widgets.js";
         s.async = true;
         s.charset = "utf-8";
         document.body.appendChild(s);
