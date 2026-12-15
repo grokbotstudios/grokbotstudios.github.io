@@ -111,10 +111,11 @@
             "video": {
               "@type": "VideoObject",
               "name": "El Último Bolero",
-              "url": "https://www.youtube.com/shorts/gvDSGI9nqSc",
+              "url": "https://www.youtube.com/watch?v=0wNP-YpcFD0",
               "thumbnailUrl": "https://grokbotstudios.com/assets/thumbs/el-ultimo-bolero.jpg"
             },
             "sameAs": [
+              "https://www.youtube.com/watch?v=0wNP-YpcFD0",
               "https://www.youtube.com/shorts/gvDSGI9nqSc",
               "https://x.com/grokbotstudios/status/2130832292155425101"
             ]
@@ -1023,8 +1024,8 @@
 </div>
 <ul class="grid">
 <li class="song-item" data-lang="spanish">
-<article class="card" data-lang="spanish" id="el-ultimo-bolero-in-spanish">
-<div class="player" data-title="Play El Último Bolero" data-video="../../assets/videos/el-ultimo-bolero.mp4" data-shape="wide">
+<article class="card" data-lang="spanish" id="el-ultimo-bolero-in-spanish" data-shape="wide">
+<div class="player" data-title="Play El Último Bolero" data-youtube="0wNP-YpcFD0" data-shape="wide">
 <button aria-label="Play El Último Bolero" class="player-poster" type="button">
 <img loading="lazy" decoding="async" alt="Still from El Último Bolero" height="1200" src="../../assets/thumbs/el-ultimo-bolero.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1036,7 +1037,7 @@
 <p class="song-lang">Spanish</p>
 </div>
 <div class="watch-links">
-<a href="https://www.youtube.com/shorts/gvDSGI9nqSc" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
+<a href="https://www.youtube.com/watch?v=0wNP-YpcFD0" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
 <a href="https://x.com/grokbotstudios/status/2130832292155425101" rel="noopener noreferrer" target="_blank">Watch on X</a>
 </div>
 </article>
@@ -1578,7 +1579,7 @@
         if (xLoaded) return;
         xLoaded = true;
         var s = document.createElement("script");
-        s.src = "https://platform.x.com/widgets.js";
+        s.src = "https://platform.twitter.com/widgets.js";
         s.async = true;
         s.charset = "utf-8";
         document.body.appendChild(s);
