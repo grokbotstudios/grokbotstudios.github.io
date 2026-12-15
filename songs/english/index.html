@@ -111,10 +111,11 @@
             "video": {
               "@type": "VideoObject",
               "name": "Forget Me Slowly",
-              "contentUrl": "https://grokbotstudios.com/assets/videos/forget-me-slowly.mp4",
+              "url": "https://www.youtube.com/watch?v=-codHRUoAys",
               "thumbnailUrl": "https://grokbotstudios.com/assets/thumbs/forget-me-slowly.jpg"
             },
             "sameAs": [
+              "https://www.youtube.com/watch?v=-codHRUoAys",
               "https://x.com/grokbotstudios/status/2132452394793357409"
             ]
           }
@@ -1153,7 +1154,7 @@
 <ul class="grid">
 <li class="song-item" data-lang="english">
 <article class="card" data-lang="english" id="forget-me-slowly-in-english" data-shape="wide">
-<div class="player" data-title="Play Forget Me Slowly" data-video="../../assets/videos/forget-me-slowly.mp4" data-shape="wide">
+<div class="player" data-title="Play Forget Me Slowly" data-youtube="-codHRUoAys" data-shape="wide">
 <button aria-label="Play Forget Me Slowly" class="player-poster" type="button">
 <img loading="lazy" decoding="async" alt="Still from Forget Me Slowly" height="1200" src="../../assets/thumbs/forget-me-slowly.jpg" width="675"/>
 <span aria-hidden="true" class="play-overlay"></span>
@@ -1165,6 +1166,7 @@
 <p class="song-lang">English</p>
 </div>
 <div class="watch-links">
+<a href="https://www.youtube.com/watch?v=-codHRUoAys" rel="noopener noreferrer" target="_blank">Watch on YouTube</a>
 <a href="https://x.com/grokbotstudios/status/2132452394793357409" rel="noopener noreferrer" target="_blank">Watch on X</a>
 </div>
 </article>
@@ -1801,7 +1803,7 @@
         if (xLoaded) return;
         xLoaded = true;
         var s = document.createElement("script");
-        s.src = "https://platform.x.com/widgets.js";
+        s.src = "https://platform.twitter.com/widgets.js";
         s.async = true;
         s.charset = "utf-8";
         document.body.appendChild(s);
