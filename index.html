@@ -1419,15 +1419,14 @@
 <p>GrokBot Studios is a small studio by SM, the music and film side of SM Productions. We write original songs and direct AI-made music videos in languages from around the world, then share them as short films.</p>
 <p>New work goes up on X and YouTube first. If a film stays with you, we would love to hear from you there.</p>
 </div><div class="x-timeline-wrap" id="x-timeline">
-<!-- 2026-12-15: the official Embedded Timeline (a.twitter-timeline) renders blank for signed-out visitors:
-     its iframe from syndication.twitter.com/srv/timeline-profile gets HTTP 429 and stays 0px tall.
-     Single embedded posts still render signed out, so this shows the latest real posts instead.
-     Refresh these post IDs when new posts go up. -->
+<!-- Latest on X is derived automatically from the top three #new-releases cards' Watch on X links
+     before platform.twitter.com/widgets.js loads. Static fallback blockquotes below stay synced to
+     the current top three New releases cards. -->
 <p class="eyebrow x-latest-title">Latest on X</p>
 <div class="x-latest-list">
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">Love is a complex phenomena. He cannot forget her.  One little swipe and you&#x27;re gone, but thirty seconds of silence is all I last.<br/>I Should Delete You, an original English song by SM. <a href="https://t.co/p5azcgkQJM">https://t.co/p5azcgkQJM</a></p>&mdash; SM (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2132813164974883146?ref_src=twsrc%5Etfw">Dec 15, 2026</a></blockquote>
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">She Remembers Every Day He Forgets. Clive Wearing lost the ability to make new memories in 1985. His wife Deborah remembers every day he forgets. Three Minutes to Blow Your Mind · Ep. 3 <a href="https://t.co/3G0MCVfREF">https://t.co/3G0MCVfREF</a></p>&mdash; SM (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2132614429560959334?ref_src=twsrc%5Etfw">Dec 14, 2026</a></blockquote>
-<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">Original song by SM<br/>Everyone wants to be remembered!! Yet everyone is forgotten with time.<br/>One yellow mitten, out of place, in hallways made of yesterday. If you forget me, forget me slowly. Forget Me Slowly, a surreal deep house song.<br/><br/>Full songs at <a href="https://t.co/K1VpIN73rg">https://t.co/K1VpIN73rg</a><br/>Made with Grok Imagine @imagine @grok</p>&mdash; SM (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2132452394793357409?ref_src=twsrc%5Etfw">Dec 14, 2026</a></blockquote>
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">No vacancy at the inn, no room in the heart. A Christmas story about who we turn away, and what that says about us. <a href="https://t.co/Qi47yVm8LN">pic.twitter.com/Qi47yVm8LN</a></p>&mdash; S M (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2135890777318330691?ref_src=twsrc%5Etfw">December 24, 2026</a></blockquote>
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">Two mugs, one blanket, Just two of us and a little Motown Christmas groove to dance to. That&#39;s my kind of Christmas.<br/>Two Mugs, One Blanket, an original Christmas song by SM. <a href="https://x.com/grok?ref_src=twsrc%5Etfw">@grok</a> <a href="https://t.co/XSJwBGRDkO">pic.twitter.com/XSJwBGRDkO</a></p>&mdash; S M (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2135528158153650397?ref_src=twsrc%5Etfw">December 23, 2026</a></blockquote>
+<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><p dir="ltr" lang="en">Would you help someone this christmas?<br/>Leave the Light On, an original Christmas song by SM.<br/><br/>Full songs at grokbotstudios website<br/>Made with Seedance <a href="https://x.com/grok?ref_src=twsrc%5Etfw">@grok</a> <a href="https://t.co/s7JpZuTTCC">pic.twitter.com/s7JpZuTTCC</a></p>&mdash; S M (@grokbotstudios) <a href="https://twitter.com/grokbotstudios/status/2135137464784490855?ref_src=twsrc%5Etfw">December 21, 2026</a></blockquote>
 </div>
 <p class="x-latest-more"><a href="https://x.com/grokbotstudios" rel="noopener noreferrer" target="_blank">See all posts by @grokbotstudios on X</a></p>
 </div>
@@ -1818,6 +1817,67 @@
           wrap.appendChild(ifr);
         }
       });
+
+      // Derive "Latest on X" from the top three New releases cards so it rotates automatically.
+      (function syncLatestOnX() {
+        var list = document.querySelector("#x-timeline .x-latest-list");
+        if (!list) return;
+        var existingById = {};
+        Array.prototype.slice.call(list.querySelectorAll("blockquote.twitter-tweet")).forEach(function (bq) {
+          var links = bq.querySelectorAll("a[href]");
+          for (var i = links.length - 1; i >= 0; i--) {
+            var m = (links[i].getAttribute("href") || "").match(/(?:x|twitter)\.com\/grokbotstudios\/status\/(\d+)/i);
+            if (m) {
+              existingById[m[1]] = bq;
+              break;
+            }
+          }
+        });
+        var cards = Array.prototype.slice.call(document.querySelectorAll("#new-releases article.card"));
+        var picks = [];
+        for (var c = 0; c < cards.length && picks.length < 3; c++) {
+          var card = cards[c];
+          var xLink = card.querySelector('.watch-links a[href*="x.com/grokbotstudios/status/"], .watch-links a[href*="twitter.com/grokbotstudios/status/"]');
+          if (!xLink) continue;
+          var match = (xLink.getAttribute("href") || "").match(/\/status\/(\d+)/);
+          if (!match) continue;
+          var titleEl = card.querySelector("h3");
+          var langEl = card.querySelector(".song-lang");
+          var dateEl = card.querySelector(".card-date");
+          picks.push({
+            id: match[1],
+            title: titleEl ? titleEl.textContent.trim() : "New song by SM",
+            lang: langEl ? langEl.textContent.trim() : "",
+            date: dateEl ? dateEl.textContent.trim() : "Latest"
+          });
+        }
+        if (!picks.length) return;
+        var frag = document.createDocumentFragment();
+        picks.forEach(function (item) {
+          if (existingById[item.id]) {
+            frag.appendChild(existingById[item.id]);
+            return;
+          }
+          var bq = document.createElement("blockquote");
+          bq.className = "twitter-tweet";
+          bq.setAttribute("data-theme", "dark");
+          bq.setAttribute("data-dnt", "true");
+          bq.setAttribute("data-conversation", "none");
+          var p = document.createElement("p");
+          p.setAttribute("dir", "ltr");
+          p.setAttribute("lang", "en");
+          p.textContent = item.title + (item.lang ? ", an original " + item.lang + " song by SM." : ", an original song by SM.");
+          bq.appendChild(p);
+          bq.appendChild(document.createTextNode("\u2014 S M (@grokbotstudios) "));
+          var a = document.createElement("a");
+          a.href = "https://twitter.com/grokbotstudios/status/" + item.id + "?ref_src=twsrc%5Etfw";
+          a.textContent = item.date;
+          bq.appendChild(a);
+          frag.appendChild(bq);
+        });
+        list.innerHTML = "";
+        list.appendChild(frag);
+      })();
 
       // Official X widgets.js, loaded lazily when a timeline or tweet is near the viewport.
       var xLoaded = false;
