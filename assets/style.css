@@ -603,10 +603,9 @@ nav {
   }
 }
 
-/* Instagram and TikTok remain in the footer on small phones */
+/* Instagram remains in the footer on small phones */
 @media (max-width: 480px) {
-  nav a.nav-ext[href*="instagram"],
-  nav a.nav-ext[href*="tiktok"] {
+  nav a.nav-ext[href*="instagram"] {
     display: none;
   }
 }
